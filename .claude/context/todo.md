@@ -9,6 +9,11 @@ Luồng job (quét 1–2 phút): (A) FRO đã gán lệnh + lệnh có xe ⇒ `/
 - ⬜ Họp Maersk (Thương hẹn): mã chặng (leg) gắn vào GPS lấy ở đâu, hạn gửi biển số qua API có còn là trước 2 giờ không, lịch test preprod, enum `eventTrigger/eventStatus/locationFunction` (bản HTML thiếu phần Models).
 - ⏭ Giai đoạn 2 (nếu cần): webhook `POST /booking` + health endpoint + Ack để tự nhận FRO thay cho Excel — cần Cloudflare/WAF trước.
 
+## ▶ 2026-11-30 (2) — dGas3: TẠM BỎ khóa API cũ — ✅ NewAPI COMMIT, chi tiết done.md
+1. ⬜ Tắt API → build/deploy (BE-only).
+2. ⬜ Phiếu Bổ sung chi phí bị chặn từ 13:00 28/11 tới lúc deploy KHÔNG tự gửi lại (lỗi chặn CanRetry=false) → bấm Gửi lại ở màn F047. Nếu Innvie đã đóng API cũ phía họ thì sẽ báo lỗi từ Innvie.
+3. ❓ Anh quyết định sau: khóa lại (đổi `LegacyLockEnabled=true`) hay chuyển Bổ sung chi phí sang start+complete.
+
 ## ▶ 2026-11-30 — Fix BE: đổi/reset mật khẩu không kiểm tra kết quả Identity — ✅ NewAPI COMMIT, chi tiết done.md
 1. ⬜ Tắt API → build/deploy → test: đổi mật khẩu "abcdef" (không có số) ⇒ phải báo lỗi; "abc123" ⇒ thành công; Innvie gọi garages/changedpass với mật khẩu sai quy tắc ⇒ `isAcknowledged=false`.
 2. ❓ (Tùy chọn) FE `modal-mat-khau` resetPass hiện chỉ báo lỗi chung `UPDATED_ERR_MSG` — sửa 1 dòng để hiện lỗi cụ thể từ BE nếu anh muốn.

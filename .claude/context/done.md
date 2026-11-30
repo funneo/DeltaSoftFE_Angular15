@@ -1,5 +1,9 @@
 # Completed Features
 
+## Phiên 2026-11-30 (2) — dGas3: TẠM BỎ khóa API cũ `transport-order-completions` (chờ quyết định sau) — NewAPI COMMIT (BE-only, cần redeploy)
+- Anh yêu cầu tạm bỏ "khóa cấp dầu" ở BE/FE/SQL. Rà chỉ đọc: FE không có khóa; SQL không có SP nào chặn theo golive (các Function dầu trên menu vẫn Status=1); chỉ có 1 khóa BE là `Dgas3ApiClient.SendTransportOrderCompletionAsync` chặn từ 13:00 28/11.
+- Sửa: thêm cờ `LegacyLockEnabled = false` (giữ nguyên `LegacyLockFromUtc` + đoạn chặn; khóa lại = đổi `true`). Phiếu Bổ sung chi phí + nút Resend/TestSend F047 gửi lại được qua API cũ; lệnh FCL/DO vẫn đi start/complete v1.3 (không gửi trùng mã qua 2 luồng). Build 0 lỗi.
+
 ## Phiên 2026-11-30 — Fix BE: đổi/reset mật khẩu không kiểm tra kết quả Identity — NewAPI COMMIT (BE-only, cần redeploy)
 - Lỗi: `account/changedpass`, `account/resetpass`, `garages/changedpass` không kiểm `IdentityResult`. Mật khẩu mới sai quy tắc (Identity: RequireDigit + tối thiểu 6 ký tự) ⇒ ERP KHÔNG đổi nhưng vẫn trả OK và vẫn gửi Innvie ⇒ ERP giữ mật khẩu cũ, Innvie có mật khẩu mới (có thể là một nguyên nhân của lỗi "thỉnh thoảng sai mật khẩu" với user Garage).
 - Sửa: `AccountController.changedpass` + `resetpass` — thất bại ⇒ `400 PASSWORD_INVALID` + thông báo tiếng Việt (helper `PasswordErrorMessage`: thiếu số / ngắn hơn 6 / sai mật khẩu hiện tại), KHÔNG gửi Innvie. Bỏ lệnh `ChangePasswordAsync` gọi thừa lần 2 ở nhánh Innvie. `GaragesController.ChangedPass` — reset thất bại ⇒ `isAcknowledged=false` + danh sách lỗi.
