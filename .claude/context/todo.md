@@ -1,12 +1,17 @@
 # Pending / In-Progress Work
 
-## ▶ 2026-11-27 — Tích hợp Maersk (IKEA GPS visibility) — CHỌN OPTION 1, ý tưởng đã trình, CHƯA SQL/CODE — chi tiết done.md + memory `project_maersk_supplier_api_integration`
-Ý tưởng: lệnh FCL v2 có nút "Maersk" để nhập FRO (lưu ở bảng riêng, KHÔNG sửa SP lưu FCL) → job nền đặt trong GpsAPI quét khoảng 1–2 phút một lần: (A) có FRO + xe ⇒ `updateTransportOrder` gửi Accept + biển đầu kéo/mooc; (B) đổi xe ⇒ gửi lại; (C) lệnh ở status 2 ⇒ `reportEvent` gửi GPS mỗi 10 phút, dừng ở status ≥3. Mốc đến/rời kho Maersk tự suy ra từ GPS (anh xác nhận), giai đoạn 1 không gửi. Có nhật ký gửi, retry, trạng thái hiện trên lệnh.
-- ❓ Chờ anh chốt 4 điểm: (1) 1 lệnh ↔ 1 FRO hay có twinning 2 FRO; (2) KHÔNG gửi thông tin lái xe (em đề xuất); (3) đặt job trong GpsAPI; (4) ai đăng ký Maersk Developer Portal bằng email công ty (lấy Consumer Key + Authorisation Guide).
-- ⬜ Xin file OpenAPI json của 3 API + payload mẫu (`/booking`, Ack, enum `eventTrigger/eventStatus/locationFunction`) — bản lưu HTML trên Desktop thiếu phần Models.
-- ⬜ Họp Maersk (Thương hẹn): hỏi mã chặng (leg) gắn vào GPS lấy ở đâu, hạn gửi biển số qua API có còn là trước 2 giờ không, lịch test preprod.
-- ⬜ Sau khi chốt: trình thiết kế SQL (bảng FRO theo lệnh + outbox/log + SP hẹp cho `gps_app`) → duyệt → code.
-- ⏭ Giai đoạn 2: webhook `POST /booking` + health endpoint + Ack (`/lsc/in/carrier-bookings/acknowledgements`) để tự điền FRO — là endpoint nhận dữ liệu từ ngoài vào đầu tiên ⇒ cần Cloudflare/WAF trước.
+## ▶ 2026-11-30 — Tích hợp Maersk (IKEA GPS visibility) — ✅ ANH CHỐT OPTION 1 + 4 điểm, CHƯA SQL/CODE — chi tiết done.md + memory `project_maersk_supplier_api_integration`
+Đã chốt 30/11: (1) 1 lệnh FCL v2 = 1 FRO; (2) trường lái xe KHÔNG bắt buộc (giống Maersk); (3) job đặt trong **NewAPI** (Services/Maersk/), KHÔNG phải GpsAPI + FE có **màn "Quản lý FRO Maersk" riêng**; (4) KHÔNG đăng ký portal/webhook — Maersk xuất **Excel danh sách FRO**, Delta upload vào ERP.
+Luồng job (quét 1–2 phút): (A) FRO đã gán lệnh + lệnh có xe ⇒ `/v1/updateTransportOrder` gửi Accept + biển đầu kéo/mooc (+ lái xe nếu có); (B) đổi xe ⇒ gửi lại; (C) lệnh status 2 ⇒ `/v1/reportEvent` GPS mỗi 10 phút, dừng khi status ≥3. Mốc đến/rời kho Maersk tự suy ra từ GPS. Có outbox/log + retry + trạng thái hiện trên màn FRO. Chưa có key trong appsettings ⇒ job tự bỏ qua.
+- ⬜ **Chờ anh gửi file Excel FRO mẫu** (Maersk xuất) — BLOCKER để thiết kế bảng FRO + màn upload.
+- ⬜ Chờ anh gửi **Consumer Key + thông tin OAuth** (sau khi thống nhất với Maersk) — không chặn thiết kế/code, chỉ chặn test preprod.
+- ⬜ Sau khi có Excel: trình thiết kế SQL (bảng FRO upload theo số FRO, chống trùng khi upload lại + gán 1-1 lệnh FCL v2; bảng outbox/log gửi; SP `SP_<Bang>_<Action>`) → anh duyệt → code NewAPI job + Services/Maersk + FE màn Quản lý FRO (upload, gán lệnh qua picker, trạng thái đồng bộ).
+- ⬜ Họp Maersk (Thương hẹn): mã chặng (leg) gắn vào GPS lấy ở đâu, hạn gửi biển số qua API có còn là trước 2 giờ không, lịch test preprod, enum `eventTrigger/eventStatus/locationFunction` (bản HTML thiếu phần Models).
+- ⏭ Giai đoạn 2 (nếu cần): webhook `POST /booking` + health endpoint + Ack để tự nhận FRO thay cho Excel — cần Cloudflare/WAF trước.
+
+## ▶ 2026-11-30 — Fix BE: đổi/reset mật khẩu không kiểm tra kết quả Identity — ✅ NewAPI COMMIT, chi tiết done.md
+1. ⬜ Tắt API → build/deploy → test: đổi mật khẩu "abcdef" (không có số) ⇒ phải báo lỗi; "abc123" ⇒ thành công; Innvie gọi garages/changedpass với mật khẩu sai quy tắc ⇒ `isAcknowledged=false`.
+2. ❓ (Tùy chọn) FE `modal-mat-khau` resetPass hiện chỉ báo lỗi chung `UPDATED_ERR_MSG` — sửa 1 dòng để hiện lỗi cụ thể từ BE nếu anh muốn.
 
 ## ▶ 2026-11-27 — dGas3 v1.3 start/complete + khóa API cũ — ✅ NewAPI COMMIT+PUSH `19dbf34`, chi tiết done.md
 1. ⬜ Tắt API → publish/deploy TRƯỚC 13:00 28/11. Config server: `Dgas3BaseUrl=https://api-delta.innvie.vn` (KHÔNG kèm `/api`) + `Dgas3ApiKey` production; `Dgas3TenantId` bỏ.

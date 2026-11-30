@@ -1,5 +1,14 @@
 # Completed Features
 
+## Phiên 2026-11-30 — Fix BE: đổi/reset mật khẩu không kiểm tra kết quả Identity — NewAPI COMMIT (BE-only, cần redeploy)
+- Lỗi: `account/changedpass`, `account/resetpass`, `garages/changedpass` không kiểm `IdentityResult`. Mật khẩu mới sai quy tắc (Identity: RequireDigit + tối thiểu 6 ký tự) ⇒ ERP KHÔNG đổi nhưng vẫn trả OK và vẫn gửi Innvie ⇒ ERP giữ mật khẩu cũ, Innvie có mật khẩu mới (có thể là một nguyên nhân của lỗi "thỉnh thoảng sai mật khẩu" với user Garage).
+- Sửa: `AccountController.changedpass` + `resetpass` — thất bại ⇒ `400 PASSWORD_INVALID` + thông báo tiếng Việt (helper `PasswordErrorMessage`: thiếu số / ngắn hơn 6 / sai mật khẩu hiện tại), KHÔNG gửi Innvie. Bỏ lệnh `ChangePasswordAsync` gọi thừa lần 2 ở nhánh Innvie. `GaragesController.ChangedPass` — reset thất bại ⇒ `isAcknowledged=false` + danh sách lỗi.
+- Nhật ký đổi mật khẩu vẫn ghi trước khi trả lỗi. Build 0 lỗi. FE chưa đổi (header.component đã hiện lỗi BE; modal-mat-khau chỉ hiện lỗi chung).
+
+## Phiên 2026-11-30 — Maersk IKEA: anh chốt Option 1 + 4 điểm thiết kế — CHƯA SQL/CODE
+- Chốt: 1 lệnh FCL v2 = 1 FRO; trường lái xe không bắt buộc; job + Services/Maersk đặt trong **NewAPI** (không dùng GpsAPI); FE có màn **Quản lý FRO Maersk** riêng; KHÔNG đăng ký portal/webhook — Maersk xuất Excel danh sách FRO để Delta upload.
+- Consumer Key/OAuth: anh bổ sung sau khi thống nhất với Maersk; key để trong appsettings, chưa có thì job tự bỏ qua. Chờ file Excel FRO mẫu để trình thiết kế SQL.
+
 ## Phiên 2026-11-27 (4) — Phân tích tích hợp Maersk cho IKEA (GPS visibility) — CHỈ PHÂN TÍCH, không code/SQL
 - Bối cảnh: luồng thư "/DELTA/ GPS visibility: VN for Ikea" (26/11). IKEA cần GPS + biển số + mốc đến/rời depot/kho KH trên Project44 + Transporeon; Maersk trung gian qua TMS. Khóa khớp = **FRO (Freight Order No.)**.
 - Đã đọc tài liệu Maersk Developer Portal (bản HTML lưu trên Desktop) + `IKEA_Requirements for P44_EN 27.Nov.26.pdf`:
