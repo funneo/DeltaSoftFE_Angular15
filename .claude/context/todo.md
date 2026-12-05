@@ -1,5 +1,12 @@
 # Pending / In-Progress Work
 
+## ▶ 2026-12-05 — dGas3 chưa chạy được + Xưởng bỏ URL ghi cứng — ✅ NewAPI COMMIT, chi tiết done.md
+1. ⬜ Xin Innvie: **API key dev mới + key production**, **Tenant ID** dev/prod (họ vẫn bắt `X-Tenant-Id`), **khi nào lên prod 2 API v1.3** (prod hiện 404).
+2. ❓ Sửa `Dgas3ApiClient` gửi lại `X-Tenant-Id` khi config có `Dgas3TenantId` — chờ anh ok. Có key → test dev: start/complete/gửi lặp (NV046, 29C-522.94).
+3. ⬜ Config server dGas3: `Dgas3BaseUrl=https://api-delta.innvie.vn` (không `/api`) + key prod; deploy bản mới; quyết cách gửi bù ~1.700 dòng (nút Gửi lại F047 còn đi API cũ).
+4. ⬜ Deploy BE cho fix xưởng (`RequestNewEmployeeController` đọc `InnvieUrlPath`). Khi Innvie có host prod cho xưởng: chỉ đổi `InnvieUrlPath` trên server.
+5. ⬜ Giấy vận tải: anh chạy `Migration_FCL_GiayVanTai_Print_20261203.sql` + gửi docx chuẩn mới → em làm BE `GetForPrint` + FE nút in + mẫu PrintForm Type 6.
+
 ## ▶ 2026-11-30 — Tích hợp Maersk (IKEA GPS visibility) — ✅ ANH CHỐT OPTION 1 + 4 điểm, CHƯA SQL/CODE — chi tiết done.md + memory `project_maersk_supplier_api_integration`
 Đã chốt 30/11: (1) 1 lệnh FCL v2 = 1 FRO; (2) trường lái xe KHÔNG bắt buộc (giống Maersk); (3) job đặt trong **NewAPI** (Services/Maersk/), KHÔNG phải GpsAPI + FE có **màn "Quản lý FRO Maersk" riêng**; (4) KHÔNG đăng ký portal/webhook — Maersk xuất **Excel danh sách FRO**, Delta upload vào ERP.
 Luồng job (quét 1–2 phút): (A) FRO đã gán lệnh + lệnh có xe ⇒ `/v1/updateTransportOrder` gửi Accept + biển đầu kéo/mooc (+ lái xe nếu có); (B) đổi xe ⇒ gửi lại; (C) lệnh status 2 ⇒ `/v1/reportEvent` GPS mỗi 10 phút, dừng khi status ≥3. Mốc đến/rời kho Maersk tự suy ra từ GPS. Có outbox/log + retry + trạng thái hiện trên màn FRO. Chưa có key trong appsettings ⇒ job tự bỏ qua.

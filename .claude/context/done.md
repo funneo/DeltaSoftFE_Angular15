@@ -1,5 +1,11 @@
 # Completed Features
 
+## Phiên 2026-12-05 — Xưởng: bỏ URL Innvie ghi cứng + kiểm tra kết nối dGas3/Innvie — NewAPI COMMIT (BE-only, cần redeploy)
+- `RequestNewEmployeeController.Accept` (tạo tài khoản nhân viên xưởng): trước ghi cứng `https://delta-sit-api.innvie.io.vn/api/externals/accounts` → nay `AppSettings:InnvieUrlPath + "api/externals/accounts"` giống đổi/reset mật khẩu + tạo/sửa xe. Config hiện = SIT `delta-sit-api.innvie.io.vn/` nên hành vi không đổi. Build 0 lỗi. Không còn host Innvie ghi cứng trong BE.
+- Rà config Innvie (xưởng/user): repo + Publish + PublishNet9 đều trỏ **SIT** `delta-sit-api.innvie.io.vn`, key `v7sA…`. FE `apiXuong` = `v2.delta-repair.com` (hệ khác).
+- dGas3: anh xác nhận prod = `https://api-delta.innvie.vn/api`. Probe (mã giả, không tạo dữ liệu): key dev cũ 401 ở CẢ dev+prod; cả 2 vẫn BẮT `X-Tenant-Id` (trái tài liệu v1.3, code v1.3 đã bỏ header); prod CHƯA có 2 API v1.3 (404, OpenAPI chỉ có legacy). DB: server chưa chạy bản v1.3, 401 liên tục từ 21/10 17:04, 1.700 dòng lỗi từ golive 28/11 (927 DO + 773 FCL v2).
+- SQL Giấy vận tải (PL28 TT63) đã soạn: `NewAPI/migrations/Migration_FCL_GiayVanTai_Print_20261203.sql` — cột `Employee.DriversLicenseNo` + SP `SP_DispatchOrderFCL_GetForPrint(@RefNo,@ShippingTaskId)`. CHƯA chạy, chưa BE/FE.
+
 ## Phiên 2026-11-30 (2) — dGas3: TẠM BỎ khóa API cũ `transport-order-completions` (chờ quyết định sau) — NewAPI COMMIT (BE-only, cần redeploy)
 - Anh yêu cầu tạm bỏ "khóa cấp dầu" ở BE/FE/SQL. Rà chỉ đọc: FE không có khóa; SQL không có SP nào chặn theo golive (các Function dầu trên menu vẫn Status=1); chỉ có 1 khóa BE là `Dgas3ApiClient.SendTransportOrderCompletionAsync` chặn từ 13:00 28/11.
 - Sửa: thêm cờ `LegacyLockEnabled = false` (giữ nguyên `LegacyLockFromUtc` + đoạn chặn; khóa lại = đổi `true`). Phiếu Bổ sung chi phí + nút Resend/TestSend F047 gửi lại được qua API cũ; lệnh FCL/DO vẫn đi start/complete v1.3 (không gửi trùng mã qua 2 luồng). Build 0 lỗi.
