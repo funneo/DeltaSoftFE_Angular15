@@ -1,5 +1,7 @@
 # Pending / In-Progress Work
 
+## ▶ 2026-12-06 (2) — Innvie: khóa API tài khoản xưởng — ✅ NewAPI COMMIT, chi tiết done.md
+1. ⬜ Publish BE (chung đợt tối 06/12). Báo Innvie: `VehicleGetAll` giờ gửi header `Api-Key`; login/changedpass/updateStatus/RequestNewAccount trả 410.
 ## ▶ 2026-12-06 — Lệnh FCL v2: GĐ1 export + GĐ2 sửa nhanh — ✅ SQL ĐÃ CHẠY, COMMIT; chi tiết done.md
 1. ⬜ Tối 06/12: tắt API → publish BE; `ng build --configuration production` → deploy FE.
 2. ⬜ Test: export tổng hợp + chi tiết có 5 cột cuối (cangNang, cangHa, ghichuLaixe, tgBatdau, tgKetthuc); lưu lệnh 1 chặng; không còn ô "Lái xe ghi nhận dầu".
