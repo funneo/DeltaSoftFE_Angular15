@@ -153,6 +153,8 @@
                   </div>
                 </div>
                 <div class="form-group" *ngIf="!entity.isSubcontractors">
+                  <!-- 2026-12-06 (anh chốt): BỎ chọn "Lái xe ghi nhận dầu" ở lệnh mới — cấp dầu qua dGas3.
+                       fuelDriverId vẫn tự điền = lái xe chính khi chọn xe/lái xe (TS), dGas3 dùng ISNULL(FuelDriverId, DriverId).
                   <label class="col-sm-2 control-label">Lái xe ghi nhận dầu <span class="error">*</span>
                   </label>
                   <div class="col-sm-4">
@@ -161,6 +163,8 @@
                       [required]="!entity.isSubcontractors">
                     </ng-select>
                   </div>
+                  -->
+                  <div class="col-sm-6"></div>
                   <label class="col-sm-3 control-label">Loại định mức chạy hàng</label>
                   <div class="col-sm-3">
                     <ng-select name="array" [items]="array" bindLabel="text" bindValue="value"
