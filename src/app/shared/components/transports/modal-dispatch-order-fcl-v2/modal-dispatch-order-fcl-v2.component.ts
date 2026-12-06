@@ -1484,11 +1484,19 @@ export class ModalDispatchOrderFclV2Component implements OnInit, OnDestroy {
         );
         return;
       }
-      // FCL mới: cung đường vận tải bắt buộc tối thiểu 2 chặng (chặng đầu + chặng cuối).
-      // Chỉ kiểm khi tạo mới (chưa có refNo) để không chặn việc sửa các lệnh cũ.
-      if (!this.entity.isSubcontractors && !this.entity.refNo && (this.entity.segments?.length ?? 0) < 2) {
+      // 2026-12-06 (anh chốt): CHO PHÉP lệnh chỉ có 1 chặng (chặng duy nhất tự là "Chặng cuối", xem
+      // auto-mark lastSegmentFinal khi segments.length === 1). Tạm TẮT yêu cầu cũ "tối thiểu 2 chặng"
+      // — GIỮ LẠI dưới dạng comment để mở lại nhanh nếu sếp yêu cầu (bỏ comment khối dưới là xong).
+      // if (!this.entity.isSubcontractors && !this.entity.refNo && (this.entity.segments?.length ?? 0) < 2) {
+      //   this.notificationService.printErrorMessage(
+      //     'Cung đường vận tải phải có tối thiểu 2 chặng (chặng đầu và chặng cuối). Vui lòng thêm điểm để có ít nhất 2 chặng trước khi lập lệnh.'
+      //   );
+      //   return;
+      // }
+      // Vẫn bắt buộc có ít nhất 1 chặng khi tạo mới (không cho lập lệnh rỗng cung đường).
+      if (!this.entity.isSubcontractors && !this.entity.refNo && (this.entity.segments?.length ?? 0) < 1) {
         this.notificationService.printErrorMessage(
-          'Cung đường vận tải phải có tối thiểu 2 chặng (chặng đầu và chặng cuối). Vui lòng thêm điểm để có ít nhất 2 chặng trước khi lập lệnh.'
+          'Cung đường vận tải phải có ít nhất 1 chặng. Vui lòng chọn điểm đi và điểm đến trước khi lập lệnh.'
         );
         return;
       }
