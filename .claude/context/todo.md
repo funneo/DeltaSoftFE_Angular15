@@ -1,5 +1,10 @@
 # Pending / In-Progress Work
 
+## ▶ 2026-12-06 — Lệnh FCL v2: GĐ1 export + GĐ2 sửa nhanh — ✅ SQL ĐÃ CHẠY, COMMIT; chi tiết done.md
+1. ⬜ Tối 06/12: tắt API → publish BE; `ng build --configuration production` → deploy FE.
+2. ⬜ Test: export tổng hợp + chi tiết có 5 cột cuối (cangNang, cangHa, ghichuLaixe, tgBatdau, tgKetthuc); lưu lệnh 1 chặng; không còn ô "Lái xe ghi nhận dầu".
+3. ⬜ Gửi `docs/MOBILE_FCL_XEM_CHI_TIET_CONG_VIEC.md` cho đội App Mobile.
+4. ❓ Trước GĐ3 cần anh chốt: màn opman có cho nhập cont hàng Domestic không; "Tên hàng hóa" in trống; "Thời gian vận chuyển dự kiến" = kết thúc − bắt đầu (giờ). GĐ4: cho thêm trạm sau khi có số lệnh tới trạng thái nào. GĐ5: ai nhập khung giờ (app lái xe hay điều độ web).
 ## ▶ 2026-12-05 — dGas3 chưa chạy được + Xưởng bỏ URL ghi cứng — ✅ NewAPI COMMIT, chi tiết done.md
 1. ⬜ Xin Innvie: **API key dev mới + key production**, **Tenant ID** dev/prod (họ vẫn bắt `X-Tenant-Id`), **khi nào lên prod 2 API v1.3** (prod hiện 404).
 2. ❓ Sửa `Dgas3ApiClient` gửi lại `X-Tenant-Id` khi config có `Dgas3TenantId` — chờ anh ok. Có key → test dev: start/complete/gửi lặp (NV046, 29C-522.94).
