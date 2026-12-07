@@ -261,6 +261,17 @@ export class DispatchOrderFclService extends BaseService {
     }), catchError(this.handleError));
   }
 
+  // Giấy vận tải kiêm BBGH (2026-12-07): BE điền mẫu PrintForm Type 6 (kèm logo + dấu treo) → data = trang HTML.
+  printTransportPaperHtml(refNo: string, shippingTaskId: number) {
+    let p: any = { item: { refNo, shippingTaskId }, tokenKey: this.token };
+    return this.http.post(`${environment.apiUrl}/api/DispatchOrderFcl/PrintTransportPaperHtml`, p)
+    .pipe(map((response: any) => {
+      if (response.code == '401')
+        this.authenService.logout();
+      else return response;
+    }), catchError(this.handleError));
+  }
+
   // Workflow v2 (2026-07-11): đổi trạng thái lệnh MỚI qua SP_DispatchOrderFCL_ChangeStatus.
   //   actionType: 1 Nhận · 2 Hoàn thành · 3 Duyệt B1 · 4 Chốt · 5 Từ chối nhận · 6 Từ chối B1 · 7 Từ chối CHỐT.
   //   reason bắt buộc khi từ chối (5/6/7) — SP chặn ở DB. KHÔNG dùng updateState (SP cũ) cho lệnh v2.
