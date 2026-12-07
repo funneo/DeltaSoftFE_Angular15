@@ -1,5 +1,16 @@
 # Completed Features
 
+## Phiên 2026-12-07 — HR F045: Giấy tờ tùy thân CCCD + GPLX; FCL v2: Giấy vận tải kiêm BBGH (dấu treo, PDF cho App) — NewAPI + FE COMMIT, SQL CHƯA CHẠY
+- **HR F045 (mục B Giấy tờ tùy thân):** chỉ còn CCCD (bỏ Hộ chiếu/CMND, lưu `IdType=1`) + GPLX. SQL `NewAPI/migrations/Migration_HR_GiayTo_CCCD_GPLX_20261207.sql`: cột Employee `IdExpiryDate`, `DriversLicenseNo/Class/IssueDate/ExpiryDate/IssuePlace` + ALTER `SP_Employee_CreateHR/UpdateHR/GetByIdHR` (param mới cuối, `= NULL`; `@UpdateIdDocs` để Update cũ không xóa dữ liệu). BE: `Employee.cs` + `EmployeeRepository.AddHRParams` / `UpdateHRAsync`.
+  - FE `modal-employee-hr`: CCCD 12 số (chặn lưu nếu sai), tự tính ngày hết hạn theo mốc 14/25/40/60 tuổi (cấp trong 2 năm trước mốc → mốc sau; cấp từ 58 tuổi → không thời hạn), đối chiếu năm sinh/giới tính trong số CCCD (cảnh báo), gợi ý nơi cấp theo ngày cấp (ĐKQL cư trú / QLHC về TTXH / Bộ Công an). GPLX: hạng chia nhóm mới (từ 01/01/2025) / cũ, tô đỏ hết hạn, vàng còn ≤ 30 ngày.
+- **Giấy vận tải kiêm BBGH (mẫu `docs/Giấy vận tải BBGH mẫu 1.docx`), 1 phiếu / 1 công việc:**
+  - SQL `NewAPI/migrations/Migration_FCL_GiayVanTai_BBGH_20261207.sql` (thay file 03/12 — file 03/12 đánh dấu KHÔNG CHẠY): `SP_DispatchOrderFCL_GetForPrint(@RefNo,@ShippingTaskId)` + PrintForm Type 6 (HTML A4, CSS nhúng). Chạy SAU SQL HR (có RAISERROR chặn).
+  - Anh chốt: Ngày lập = ngày tạo lệnh; T/g KH yêu cầu = `PickupTime` (xe có mặt tại nhà máy); pick-up cont = `DemurageTime`; trả cont rỗng = `DetentionTime`; mục 6 = thông tin xuất hóa đơn **nâng hạ**; mục 7, 8, chữ ký để trống.
+  - BE `Services/FclPrint/FclTransportPaperService.cs` (1 hàm điền mẫu chung, escape HTML, nhúng logo + dấu base64) + 2 endpoint `DispatchOrderFcl/PrintTransportPaperHtml` (web) / `PrintTransportPaperPdf` (app, file PDF) — quyền như `GetByRefNoWithTO`. PDF qua **PuppeteerSharp 18.0.0** + Chrome/Edge trên server (DinkToPdf chưa đăng ký/không native; Aspose không license → watermark). Logo `API/Templates/Print/logo-delta.png`.
+  - Dấu treo: ảnh `{FclPrint:SealFolder}/{BranchCode}.png`, KHÔNG để trong git (máy dev: `D:\Delta\DeltaSoft\PrintSeals\VT.png`, cắt nền trong suốt từ `docs/dauVT.jpg`); chỉ in khi lệnh Status 1..5. Pilot CN VT.
+  - FE: nút in (fa-print) mỗi công việc trong `modal-dispatch-order-fcl-v2`, in qua iframe `srcdoc`. Tài liệu App: `docs/MOBILE_FCL_GIAY_VAN_TAI_PDF.md`.
+  - Đã in thử (chạy thân SELECT chỉ đọc) lệnh FCL-VT261207/0029: 1 trang A4, có dấu. Build BE, tsc, ng build đều sạch.
+
 ## Phiên 2026-12-06 (2) — Innvie: khóa API tài khoản xưởng + ẩn tài khoản ngân hàng NV + VehicleGetAll dùng Api-Key — NewAPI COMMIT, ĐÃ PUBLISH sáng 07/12
 - Innvie báo: app mới tự quản lý tài khoản → khóa toàn bộ API tài khoản. Cờ `AppSettings:InnvieAccountApiEnabled` (thiếu = TẮT, server không cần sửa appsettings; mở lại = `true`).
 - Innvie → ERP (`GaragesController`): `login`, `changedpass`, `updateStatus`, `RequestNewAccount` trả 410 + isAcknowledged=false.

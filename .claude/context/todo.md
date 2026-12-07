@@ -1,5 +1,11 @@
 # Pending / In-Progress Work
 
+## ▶ 2026-12-07 — HR CCCD/GPLX + Giấy vận tải kiêm BBGH — ✅ COMMIT NewAPI + FE, ⬜ SQL CHƯA CHẠY, chi tiết done.md
+1. ⬜ Chạy `Migration_HR_GiayTo_CCCD_GPLX_20261207.sql` rồi `Migration_FCL_GiayVanTai_BBGH_20261207.sql` (delta.erp) — ⚠ TRƯỚC khi deploy BE. KHÔNG chạy `Migration_FCL_GiayVanTai_Print_20261203.sql`.
+2. ⬜ Server API: chép `VT.png` vào thư mục dấu + thêm `"FclPrint": { "SealFolder": "...", "ChromePath": "" }` vào appsettings.json; kiểm tra có Chrome/Edge (khác đường dẫn mặc định thì điền ChromePath).
+3. ⬜ Tắt API → publish BE (thêm PuppeteerSharp + `Templates/Print`); `ng build` FE → deploy.
+4. ⬜ Test: F045 nhập CCCD/GPLX 1 lái xe VT → mở lệnh VT → nút in công việc → so với docx; gọi `PrintTransportPaperPdf` cho App. Gửi `docs/MOBILE_FCL_GIAY_VAN_TAI_PDF.md` cho đội App.
+5. ⬜ Nhập GPLX hàng loạt từ Excel — chờ anh gửi file. ⬜ Dấu các chi nhánh khác (thêm `{BranchCode}.png`). ❓ Pháp chế: dấu in từ ảnh + dòng "Căn cứ TT63/2014".
 ## ▶ 2026-12-06 (2) — Innvie: khóa API tài khoản xưởng — ✅ NewAPI COMMIT, ✅ ĐÃ PUBLISH 07/12, chi tiết done.md
 1. ✅ Publish BE sáng 07/12. ⬜ Báo Innvie: `VehicleGetAll` giờ gửi header `Api-Key`; login/changedpass/updateStatus/RequestNewAccount trả 410.
 ## ▶ 2026-12-06 — Lệnh FCL v2: GĐ1 export + GĐ2 sửa nhanh — ✅ SQL ĐÃ CHẠY, COMMIT, ✅ BE+FE ĐÃ PUBLISH 07/12; chi tiết done.md
@@ -12,7 +18,7 @@
 2. ❓ Sửa `Dgas3ApiClient` gửi lại `X-Tenant-Id` khi config có `Dgas3TenantId` — chờ anh ok. Có key → test dev: start/complete/gửi lặp (NV046, 29C-522.94).
 3. ⬜ Config server dGas3: `Dgas3BaseUrl=https://api-delta.innvie.vn` (không `/api`) + key prod; deploy bản mới; quyết cách gửi bù ~1.700 dòng (nút Gửi lại F047 còn đi API cũ).
 4. ✅ Deploy BE cho fix xưởng (`RequestNewEmployeeController` đọc `InnvieUrlPath`) — đã lên cùng đợt publish 07/12. Khi Innvie có host prod cho xưởng: chỉ đổi `InnvieUrlPath` trên server.
-5. ⬜ Giấy vận tải: anh chạy `Migration_FCL_GiayVanTai_Print_20261203.sql` + gửi docx chuẩn mới → em làm BE `GetForPrint` + FE nút in + mẫu PrintForm Type 6.
+5. ✅ Giấy vận tải: đã làm theo mẫu BBGH mới — xem mục 2026-12-07 (file 03/12 KHÔNG chạy).
 
 ## ▶ 2026-11-30 — Tích hợp Maersk (IKEA GPS visibility) — ✅ ANH CHỐT OPTION 1 + 4 điểm, CHƯA SQL/CODE — chi tiết done.md + memory `project_maersk_supplier_api_integration`
 Đã chốt 30/11: (1) 1 lệnh FCL v2 = 1 FRO; (2) trường lái xe KHÔNG bắt buộc (giống Maersk); (3) job đặt trong **NewAPI** (Services/Maersk/), KHÔNG phải GpsAPI + FE có **màn "Quản lý FRO Maersk" riêng**; (4) KHÔNG đăng ký portal/webhook — Maersk xuất **Excel danh sách FRO**, Delta upload vào ERP.
