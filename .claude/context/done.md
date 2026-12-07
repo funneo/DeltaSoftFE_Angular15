@@ -1,5 +1,10 @@
 # Completed Features
 
+## Phiên 2026-12-07 (khuya) — Giấy vận tải kiêm BBGH cho cả lệnh FCL CŨ (legacy) — FE COMMIT
+- Anh duyệt chạm modal cũ (chỉ THÊM): `modal-dispatch-order-fcl` bảng công việc thêm nút in (`fa-print`) sau nút nhân bản + hàm `printTransportPaper` chép từ v2 (cùng API `PrintTransportPaperHtml`, in qua iframe srcdoc).
+- SQL/BE KHÔNG đổi: `SP_DispatchOrderFCL_GetForPrint` không lọc `IsLegacy`, chỉ đọc cột DispatchOrderFCL + ShippingTask, kiểm công việc qua `DispatchOrderFclDetailed` → lệnh cũ dùng được; App gọi PDF cho lệnh cũ cũng chạy.
+- Lệnh cũ có thể trống CCCD/GPLX (DriverId không trỏ Employee) hoặc người giao/nhận, HĐ nâng hạ — in ô trống, không lỗi. FE cần `ng build` + deploy.
+
 ## Phiên 2026-12-07 (khuya) — HOTFIX: view dựng trên Employee lệch cột sau SQL HR — ✅ ĐÃ CHẠY, đã verify
 - **Triệu chứng:** `/api/OnleaveManagement/get` → 400 "Operand type clash: datetime is incompatible with uniqueidentifier" (cả production — localhost nối DB thật).
 - **Nguyên nhân:** SQL HR CCCD/GPLX thêm 6 cột vào `dbo.Employee`; `V_Employee` = `SELECT dbo.Employee.*, Users.Id AS UserId` giữ metadata cũ → `UserId` lệch sang cột datetime mới. `V_EpmloyeeDebitCredit*` cũng dùng `*`.
