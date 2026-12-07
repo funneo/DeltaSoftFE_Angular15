@@ -1,7 +1,7 @@
 # Pending / In-Progress Work
 
-## ▶ 2026-12-07 — HR CCCD/GPLX + Giấy vận tải kiêm BBGH — ✅ COMMIT NewAPI + FE, ⬜ SQL CHƯA CHẠY, chi tiết done.md
-1. ⬜ Chạy `Migration_HR_GiayTo_CCCD_GPLX_20261207.sql` rồi `Migration_FCL_GiayVanTai_BBGH_20261207.sql` (delta.erp) — ⚠ TRƯỚC khi deploy BE. KHÔNG chạy `Migration_FCL_GiayVanTai_Print_20261203.sql`.
+## ▶ 2026-12-07 — HR CCCD/GPLX + Giấy vận tải kiêm BBGH — ✅ COMMIT NewAPI + FE, ✅ SQL ĐÃ CHẠY, chi tiết done.md
+1. ✅ SQL HR + BBGH đã chạy (tối 07/12 thấy SP_DispatchOrderFCL_GetForPrint + PrintForm Type 6 trên DB). Dấu treo giờ in MỌI trạng thái lệnh; localhost đã test thấy phiếu (cần restart API để nhận fix dấu).
 2. ⬜ Server API: chép `VT.png` vào thư mục dấu + thêm `"FclPrint": { "SealFolder": "...", "ChromePath": "" }` vào appsettings.json; kiểm tra có Chrome/Edge (khác đường dẫn mặc định thì điền ChromePath).
 3. ⬜ Tắt API → publish BE (thêm PuppeteerSharp + `Templates/Print`); `ng build` FE → deploy.
 4. ⬜ Test: F045 nhập CCCD/GPLX 1 lái xe VT → mở lệnh VT → nút in công việc → so với docx; gọi `PrintTransportPaperPdf` cho App. Gửi `docs/MOBILE_FCL_GIAY_VAN_TAI_PDF.md` cho đội App.

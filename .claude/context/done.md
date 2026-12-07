@@ -1,5 +1,9 @@
 # Completed Features
 
+## Phiên 2026-12-07 (tối) — Giấy vận tải: dấu treo mọi trạng thái + list công việc FCL v2 đúng cột Container/Mã tham chiếu — NewAPI + FE COMMIT
+- **Lỗi:** lệnh đã chốt in ra không có dấu. Nguyên nhân: lọc `Status 1..5` do nhầm 6 = "Từ chối" (đó là ActionType); Status lệnh v2 thật: 0 mới · 1 đã giao · 2 đã nhận · 3 chờ duyệt · 5 chờ chốt · **6 đã chốt**. Anh chốt: **in dấu ở mọi trạng thái** (in lại được) → `FclTransportPaperService` bỏ điều kiện Status. Doc App cập nhật. BE-only, cần restart/publish API.
+- **FE `modal-dispatch-order-fcl-v2`** bảng công việc: ô "Số Container" và "Mã tham chiếu" bị đảo dữ liệu → đổi lại thứ tự `<td>`; tiêu đề "Số Containter" → "Số Container / Seal".
+
 ## Phiên 2026-12-07 — HR F045: Giấy tờ tùy thân CCCD + GPLX; FCL v2: Giấy vận tải kiêm BBGH (dấu treo, PDF cho App) — NewAPI + FE COMMIT, SQL CHƯA CHẠY
 - **HR F045 (mục B Giấy tờ tùy thân):** chỉ còn CCCD (bỏ Hộ chiếu/CMND, lưu `IdType=1`) + GPLX. SQL `NewAPI/migrations/Migration_HR_GiayTo_CCCD_GPLX_20261207.sql`: cột Employee `IdExpiryDate`, `DriversLicenseNo/Class/IssueDate/ExpiryDate/IssuePlace` + ALTER `SP_Employee_CreateHR/UpdateHR/GetByIdHR` (param mới cuối, `= NULL`; `@UpdateIdDocs` để Update cũ không xóa dữ liệu). BE: `Employee.cs` + `EmployeeRepository.AddHRParams` / `UpdateHRAsync`.
   - FE `modal-employee-hr`: CCCD 12 số (chặn lưu nếu sai), tự tính ngày hết hạn theo mốc 14/25/40/60 tuổi (cấp trong 2 năm trước mốc → mốc sau; cấp từ 58 tuổi → không thời hạn), đối chiếu năm sinh/giới tính trong số CCCD (cảnh báo), gợi ý nơi cấp theo ngày cấp (ĐKQL cư trú / QLHC về TTXH / Bộ Công an). GPLX: hạng chia nhóm mới (từ 01/01/2025) / cũ, tô đỏ hết hạn, vàng còn ≤ 30 ngày.
