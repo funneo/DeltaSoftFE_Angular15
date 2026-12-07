@@ -1,9 +1,9 @@
 # Pending / In-Progress Work
 
-## ▶ 2026-12-06 (2) — Innvie: khóa API tài khoản xưởng — ✅ NewAPI COMMIT, chi tiết done.md
-1. ⬜ Publish BE (chung đợt tối 06/12). Báo Innvie: `VehicleGetAll` giờ gửi header `Api-Key`; login/changedpass/updateStatus/RequestNewAccount trả 410.
-## ▶ 2026-12-06 — Lệnh FCL v2: GĐ1 export + GĐ2 sửa nhanh — ✅ SQL ĐÃ CHẠY, COMMIT; chi tiết done.md
-1. ⬜ Tối 06/12: tắt API → publish BE; `ng build --configuration production` → deploy FE.
+## ▶ 2026-12-06 (2) — Innvie: khóa API tài khoản xưởng — ✅ NewAPI COMMIT, ✅ ĐÃ PUBLISH 07/12, chi tiết done.md
+1. ✅ Publish BE sáng 07/12. ⬜ Báo Innvie: `VehicleGetAll` giờ gửi header `Api-Key`; login/changedpass/updateStatus/RequestNewAccount trả 410.
+## ▶ 2026-12-06 — Lệnh FCL v2: GĐ1 export + GĐ2 sửa nhanh — ✅ SQL ĐÃ CHẠY, COMMIT, ✅ BE+FE ĐÃ PUBLISH 07/12; chi tiết done.md
+1. ✅ Publish BE + deploy FE sáng sớm 07/12.
 2. ⬜ Test: export tổng hợp + chi tiết có 5 cột cuối (cangNang, cangHa, ghichuLaixe, tgBatdau, tgKetthuc); lưu lệnh 1 chặng; không còn ô "Lái xe ghi nhận dầu".
 3. ⬜ Gửi `docs/MOBILE_FCL_XEM_CHI_TIET_CONG_VIEC.md` cho đội App Mobile.
 4. ❓ Trước GĐ3 cần anh chốt: màn opman có cho nhập cont hàng Domestic không; "Tên hàng hóa" in trống; "Thời gian vận chuyển dự kiến" = kết thúc − bắt đầu (giờ). GĐ4: cho thêm trạm sau khi có số lệnh tới trạng thái nào. GĐ5: ai nhập khung giờ (app lái xe hay điều độ web).
@@ -11,7 +11,7 @@
 1. ⬜ Xin Innvie: **API key dev mới + key production**, **Tenant ID** dev/prod (họ vẫn bắt `X-Tenant-Id`), **khi nào lên prod 2 API v1.3** (prod hiện 404).
 2. ❓ Sửa `Dgas3ApiClient` gửi lại `X-Tenant-Id` khi config có `Dgas3TenantId` — chờ anh ok. Có key → test dev: start/complete/gửi lặp (NV046, 29C-522.94).
 3. ⬜ Config server dGas3: `Dgas3BaseUrl=https://api-delta.innvie.vn` (không `/api`) + key prod; deploy bản mới; quyết cách gửi bù ~1.700 dòng (nút Gửi lại F047 còn đi API cũ).
-4. ⬜ Deploy BE cho fix xưởng (`RequestNewEmployeeController` đọc `InnvieUrlPath`). Khi Innvie có host prod cho xưởng: chỉ đổi `InnvieUrlPath` trên server.
+4. ✅ Deploy BE cho fix xưởng (`RequestNewEmployeeController` đọc `InnvieUrlPath`) — đã lên cùng đợt publish 07/12. Khi Innvie có host prod cho xưởng: chỉ đổi `InnvieUrlPath` trên server.
 5. ⬜ Giấy vận tải: anh chạy `Migration_FCL_GiayVanTai_Print_20261203.sql` + gửi docx chuẩn mới → em làm BE `GetForPrint` + FE nút in + mẫu PrintForm Type 6.
 
 ## ▶ 2026-11-30 — Tích hợp Maersk (IKEA GPS visibility) — ✅ ANH CHỐT OPTION 1 + 4 điểm, CHƯA SQL/CODE — chi tiết done.md + memory `project_maersk_supplier_api_integration`
