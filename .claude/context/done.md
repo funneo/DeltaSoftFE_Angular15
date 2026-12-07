@@ -1,5 +1,11 @@
 # Completed Features
 
+## Phiên 2026-12-07 (khuya) — HOTFIX: view dựng trên Employee lệch cột sau SQL HR — ✅ ĐÃ CHẠY, đã verify
+- **Triệu chứng:** `/api/OnleaveManagement/get` → 400 "Operand type clash: datetime is incompatible with uniqueidentifier" (cả production — localhost nối DB thật).
+- **Nguyên nhân:** SQL HR CCCD/GPLX thêm 6 cột vào `dbo.Employee`; `V_Employee` = `SELECT dbo.Employee.*, Users.Id AS UserId` giữ metadata cũ → `UserId` lệch sang cột datetime mới. `V_EpmloyeeDebitCredit*` cũng dùng `*`.
+- **Fix:** `NewAPI/migrations/Fix_RefreshViews_Employee_20261207.sql` — chỉ `sp_refreshview` (V_Employee trước, rồi mọi view có chữ Employee, TRY/CATCH từng view). Anh chạy xong: `SP_OnLeaveManagement_Get` chạy được (CN 6/2026: 248 dòng), 3 view công nợ NV đọc bình thường.
+- **Bài học:** mọi migration `ALTER TABLE ADD` phải kèm refresh view dựng trên bảng đó.
+
 ## Phiên 2026-12-07 (tối) — Giấy vận tải: dấu treo mọi trạng thái + list công việc FCL v2 đúng cột Container/Mã tham chiếu — NewAPI + FE COMMIT
 - **Lỗi:** lệnh đã chốt in ra không có dấu. Nguyên nhân: lọc `Status 1..5` do nhầm 6 = "Từ chối" (đó là ActionType); Status lệnh v2 thật: 0 mới · 1 đã giao · 2 đã nhận · 3 chờ duyệt · 5 chờ chốt · **6 đã chốt**. Anh chốt: **in dấu ở mọi trạng thái** (in lại được) → `FclTransportPaperService` bỏ điều kiện Status. Doc App cập nhật. BE-only, cần restart/publish API.
 - **FE `modal-dispatch-order-fcl-v2`** bảng công việc: ô "Số Container" và "Mã tham chiếu" bị đảo dữ liệu → đổi lại thứ tự `<td>`; tiêu đề "Số Containter" → "Số Container / Seal".
