@@ -70,15 +70,13 @@
                   </div>
 
                   <div class="sec-title">B. Giấy tờ tùy thân</div>
+                  <div class="sub-title"><i class="fa fa-id-card"></i> Căn cước công dân (CCCD)</div>
                   <div class="row form-row">
                     <div class="col-sm-4">
-                      <label>Loại giấy tờ</label>
-                      <ng-select name="idType" [items]="listIdType" bindLabel="name" bindValue="id"
-                        [(ngModel)]="entity.idType" [readonly]="flagXem"></ng-select>
-                    </div>
-                    <div class="col-sm-4">
-                      <label>Số CCCD/GT</label>
-                      <input class="form-control" name="idNumber" [(ngModel)]="entity.idNumber" [readonly]="flagXem">
+                      <label>Số CCCD</label>
+                      <input class="form-control" name="idNumber" [(ngModel)]="entity.idNumber" maxlength="12"
+                        inputmode="numeric" placeholder="12 chữ số" [class.input-error]="cccdFormatError"
+                        [readonly]="flagXem">
                     </div>
                     <div class="col-sm-4">
                       <label>Ngày cấp</label>
@@ -86,15 +84,74 @@
                         [(ngModel)]="entity.issueedDate" (selected)="selectedIssue($event)" autocomplete="off"
                         [disabled]="flagXem">
                     </div>
+                    <div class="col-sm-4">
+                      <label>Ngày hết hạn
+                        <span class="exp-tag" [ngClass]="expiryClass(entity.idExpiryDate)"
+                          *ngIf="expiryClass(entity.idExpiryDate)">
+                          {{ expiryDays(entity.idExpiryDate) < 0 ? 'Đã hết hạn' : 'Còn ' + expiryDays(entity.idExpiryDate) + ' ngày' }}
+                        </span>
+                      </label>
+                      <input class="form-control" name="idExpiryDate" type="text" daterangepicker [options]="idExpOptions"
+                        [(ngModel)]="entity.idExpiryDate" (selected)="selectedIdExp($event)" autocomplete="off"
+                        [ngClass]="expiryClass(entity.idExpiryDate)"
+                        [placeholder]="idExpiryNone ? 'Không thời hạn' : 'Tự tính theo ngày sinh + ngày cấp'"
+                        [disabled]="flagXem">
+                    </div>
+                  </div>
+                  <div class="row form-row" *ngIf="cccdFormatError || cccdWarning">
+                    <div class="col-sm-12">
+                      <small class="id-hint" *ngIf="cccdFormatError"><i class="fa fa-times-circle"></i> Số CCCD phải gồm đúng 12 chữ số.</small>
+                      <small class="id-hint warn" *ngIf="cccdWarning"><i class="fa fa-exclamation-triangle"></i> {{cccdWarning}}</small>
+                    </div>
                   </div>
                   <div class="row form-row">
+                    <div class="col-sm-8">
+                      <label>Nơi cấp</label>
+                      <ng-select name="issuePlace" [items]="listIdIssuePlace" [addTag]="true" addTagText="Dùng"
+                        [(ngModel)]="entity.issueedPlace" placeholder="Chọn hoặc gõ nơi cấp" [readonly]="flagXem">
+                      </ng-select>
+                    </div>
                     <div class="col-sm-4">
                       <label>Mã số thuế</label>
                       <input class="form-control" name="taxCode" [(ngModel)]="entity.taxCode" [readonly]="flagXem">
                     </div>
-                    <div class="col-sm-8">
+                  </div>
+
+                  <div class="sub-title"><i class="fa fa-car"></i> Giấy phép lái xe (GPLX)</div>
+                  <div class="row form-row">
+                    <div class="col-sm-3">
+                      <label>Số GPLX</label>
+                      <input class="form-control" name="dlNo" [(ngModel)]="entity.driversLicenseNo" maxlength="50"
+                        [readonly]="flagXem">
+                    </div>
+                    <div class="col-sm-2">
+                      <label>Hạng</label>
+                      <ng-select name="dlClass" [items]="listDlClass" bindLabel="code" bindValue="code" groupBy="group"
+                        [(ngModel)]="entity.driversLicenseClass" placeholder="Chọn hạng" [readonly]="flagXem">
+                      </ng-select>
+                    </div>
+                    <div class="col-sm-2">
+                      <label>Ngày cấp</label>
+                      <input class="form-control" name="dlIssueDate" type="text" daterangepicker [options]="dlIssueOptions"
+                        [(ngModel)]="entity.driversLicenseIssueDate" (selected)="selectedDlIssue($event)"
+                        autocomplete="off" [disabled]="flagXem">
+                    </div>
+                    <div class="col-sm-2">
+                      <label>Ngày hết hạn
+                        <span class="exp-tag" [ngClass]="expiryClass(entity.driversLicenseExpiryDate)"
+                          *ngIf="expiryClass(entity.driversLicenseExpiryDate)">
+                          {{ expiryDays(entity.driversLicenseExpiryDate) < 0 ? 'Đã hết hạn' : 'Còn ' + expiryDays(entity.driversLicenseExpiryDate) + ' ngày' }}
+                        </span>
+                      </label>
+                      <input class="form-control" name="dlExpiryDate" type="text" daterangepicker [options]="dlExpOptions"
+                        [(ngModel)]="entity.driversLicenseExpiryDate" (selected)="selectedDlExp($event)"
+                        [ngClass]="expiryClass(entity.driversLicenseExpiryDate)" placeholder="Để trống nếu không thời hạn"
+                        autocomplete="off" [disabled]="flagXem">
+                    </div>
+                    <div class="col-sm-3">
                       <label>Nơi cấp</label>
-                      <input class="form-control" name="issuePlace" [(ngModel)]="entity.issueedPlace" [readonly]="flagXem">
+                      <input class="form-control" name="dlIssuePlace" [(ngModel)]="entity.driversLicenseIssuePlace"
+                        maxlength="200" placeholder="VD: Sở GTVT Hà Nội" [readonly]="flagXem">
                     </div>
                   </div>
 

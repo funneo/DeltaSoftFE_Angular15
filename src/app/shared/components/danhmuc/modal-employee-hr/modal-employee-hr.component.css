@@ -35,6 +35,19 @@
 
 .error { color: #d9534f; }
 
+/* nhóm con trong khối Giấy tờ (CCCD / GPLX) */
+.sub-title { font-size: 12px; font-weight: 700; color: #4a6a85; margin: 8px 0 4px; }
+.sub-title .fa { margin-right: 4px; color: #8aa4bb; }
+.form-row .form-control.input-error { border-color: #d9534f; }
+.id-hint { display: inline-block; margin-right: 14px; color: #d9534f; font-size: 12px; }
+.id-hint.warn { color: #b8860b; }
+/* hạn giấy tờ: đỏ = đã hết hạn, vàng = còn <= 30 ngày */
+.form-row .form-control.exp-expired { border-color: #d9534f; background: #fdecea; color: #a94442; }
+.form-row .form-control.exp-soon { border-color: #f0ad4e; background: #fff8e5; color: #8a6d3b; }
+.exp-tag { margin-left: 6px; padding: 0 6px; border-radius: 8px; font-size: 11px; font-weight: 600; }
+.exp-tag.exp-expired { background: #d9534f; color: #fff; }
+.exp-tag.exp-soon { background: #f0ad4e; color: #fff; }
+
 .img_employee {
   width: 100%; aspect-ratio: 3/4; border: 1px solid #ddd; border-radius: 4px;
   overflow: hidden; background: #fafafa; display: flex; align-items: center; justify-content: center;

@@ -37,7 +37,14 @@ export interface Employee {
   homeTown?: string;                // Nguyên quán
   currentAddress?: string;          // Chỗ ở hiện tại (address = thường trú)
   nationality?: string;             // Quốc tịch
-  idType?: number;                  // 1=CCCD, 2=Hộ chiếu, 3=CMND
+  idType?: number;                  // luôn 1=CCCD (đã bỏ Hộ chiếu/CMND 07/12/2026)
+  // ===== CCCD hết hạn + GPLX (Migration_HR_GiayTo_CCCD_GPLX_20261207) =====
+  idExpiryDate?: string;            // Ngày hết hạn CCCD (mốc 25/40/60 tuổi)
+  driversLicenseNo?: string;        // Số GPLX
+  driversLicenseClass?: string;     // Hạng GPLX
+  driversLicenseIssueDate?: string;
+  driversLicenseExpiryDate?: string;
+  driversLicenseIssuePlace?: string;
   employeeStatusId?: number;        // Trạng thái NV (EMPLOYEE_STATUS)
   bankBranch?: string;              // Chi nhánh ngân hàng
   emergencyContactName?: string;

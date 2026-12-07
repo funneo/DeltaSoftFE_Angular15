@@ -33,7 +33,20 @@ export class ModalEmployeeHrComponent implements OnInit {
   listWorkLocation: OtherCategories[] = [];
 
   listSex = [{ id: false, name: 'Nữ' }, { id: true, name: 'Nam' }];
-  listIdType = [{ id: 1, name: 'CCCD' }, { id: 2, name: 'Hộ chiếu' }, { id: 3, name: 'CMND' }];
+  // Giấy tờ: chỉ CCCD + GPLX (bỏ Hộ chiếu/CMND 07/12/2026) — idType luôn = 1
+  // Nơi cấp CCCD theo thời kỳ (gợi ý, vẫn gõ tay được)
+  readonly ID_PLACE_DKQL = 'Cục Cảnh sát ĐKQL cư trú và DLQG về dân cư';       // CCCD mã vạch, trước 2021
+  readonly ID_PLACE_QLHC = 'Cục Cảnh sát quản lý hành chính về trật tự xã hội'; // CCCD gắn chip 2021 -> 30/06/2024
+  readonly ID_PLACE_BCA = 'Bộ Công an';                                          // thẻ Căn cước từ 01/07/2024
+  listIdIssuePlace = [this.ID_PLACE_BCA, this.ID_PLACE_QLHC, this.ID_PLACE_DKQL];
+  // Hạng GPLX: mới (Luật TTATGTĐB 2024, từ 01/01/2025) + cũ (còn giá trị tới khi đổi)
+  listDlClass = [
+    ...['A1', 'A', 'B1', 'B', 'C1', 'C', 'D1', 'D2', 'D', 'BE', 'C1E', 'CE', 'D1E', 'D2E', 'DE']
+      .map(c => ({ code: c, group: 'Hạng mới (từ 01/01/2025)' })),
+    ...['A2', 'A3', 'A4', 'B2', 'E', 'FB2', 'FC', 'FD', 'FE']
+      .map(c => ({ code: c, group: 'Hạng cũ' })),
+  ];
+  private _autoIdExpiry: string = null;   // giá trị hết hạn CCCD tự tính gần nhất (để biết HR đã sửa tay chưa)
   listMarital = [{ id: false, name: 'Độc thân' }, { id: true, name: 'Đã kết hôn' }];
 
   public flagXem = false;
@@ -47,6 +60,9 @@ export class ModalEmployeeHrComponent implements OnInit {
   startOptions = this._utilityService.dateTimeOptionDays(new Date(), false);
   issueOptions = this._utilityService.dateTimeOptionDays(new Date(), false);
   childOptions = this._utilityService.dateTimeOptionDays(new Date(), false);
+  idExpOptions = this._utilityService.dateTimeOptionDays(new Date(), false);
+  dlIssueOptions = this._utilityService.dateTimeOptionDays(new Date(), false);
+  dlExpOptions = this._utilityService.dateTimeOptionDays(new Date(), false);
   cOpt = this._utilityService.dateTimeOptionDays(new Date(), false);
 
   // ===== Tab 2 — Hợp đồng =====
@@ -107,6 +123,7 @@ export class ModalEmployeeHrComponent implements OnInit {
 
   add() {
     this.entity = { status: true, nationality: 'Việt Nam', idType: 1 };
+    this._autoIdExpiry = null;
     this.pathImage = '';
     this.flagXem = false;
     this.flagSave = false;
@@ -129,6 +146,10 @@ export class ModalEmployeeHrComponent implements OnInit {
         this.entity.startDate = this._toVn(this.entity.startDate);
         this.entity.issueedDate = this._toVn(this.entity.issueedDate);
         this.entity.childBirthDate = this._toVn(this.entity.childBirthDate);
+        this.entity.idExpiryDate = this._toVn(this.entity.idExpiryDate);
+        this.entity.driversLicenseIssueDate = this._toVn(this.entity.driversLicenseIssueDate);
+        this.entity.driversLicenseExpiryDate = this._toVn(this.entity.driversLicenseExpiryDate);
+        this._autoIdExpiry = this._calcIdExpiry();
         this.showContractForm = false;
         this.showSalaryForm = false;
         this.loadContracts();
@@ -149,10 +170,19 @@ export class ModalEmployeeHrComponent implements OnInit {
 
   saveChange(form: NgForm) {
     if (!form.valid) return;
+    if (this.cccdFormatError) {
+      this.notificationService.printErrorMessage('Số CCCD phải gồm đúng 12 chữ số.');
+      return;
+    }
     this.flagSave = true;
     const payload: Employee = { ...this.entity };
-    // dateOfBirth/startDate: BE parse dd/MM/yyyy; issueedDate: gửi ISO cho DateTime?
+    payload.idType = 1;   // chỉ còn CCCD
+    payload.idNumber = (this.entity.idNumber || '').trim() || null;
+    // dateOfBirth/startDate: BE parse dd/MM/yyyy; các cột DateTime? gửi ISO
     payload.issueedDate = this._toIso(this.entity.issueedDate);
+    payload.idExpiryDate = this._toIso(this.entity.idExpiryDate);
+    payload.driversLicenseIssueDate = this._toIso(this.entity.driversLicenseIssueDate);
+    payload.driversLicenseExpiryDate = this._toIso(this.entity.driversLicenseExpiryDate);
 
     const obs = this.entity.id == undefined
       ? this.employeeService.addHR(payload)
@@ -179,10 +209,78 @@ export class ModalEmployeeHrComponent implements OnInit {
     return m.isValid() ? m.format('YYYY-MM-DDT00:00:00') : null;
   }
 
-  selectedDob(e) { this.entity.dateOfBirth = moment(e.start).format('DD/MM/YYYY'); }
+  selectedDob(e) { this.entity.dateOfBirth = moment(e.start).format('DD/MM/YYYY'); this._refreshIdExpiry(); }
   selectedStart(e) { this.entity.startDate = moment(e.start).format('DD/MM/YYYY'); }
-  selectedIssue(e) { this.entity.issueedDate = moment(e.start).format('DD/MM/YYYY'); }
+  selectedIssue(e) {
+    this.entity.issueedDate = moment(e.start).format('DD/MM/YYYY');
+    this._refreshIdExpiry();
+    // gợi ý nơi cấp theo ngày cấp (chỉ khi đang trống hoặc đang là 1 giá trị gợi ý)
+    if (!this.entity.issueedPlace || this.listIdIssuePlace.includes(this.entity.issueedPlace)) {
+      const d = moment(e.start);
+      this.entity.issueedPlace = !d.isBefore('2024-07-01') ? this.ID_PLACE_BCA
+        : !d.isBefore('2021-01-01') ? this.ID_PLACE_QLHC : this.ID_PLACE_DKQL;
+    }
+  }
   selectedChild(e) { this.entity.childBirthDate = moment(e.start).format('DD/MM/YYYY'); }
+  selectedIdExp(e) { this.entity.idExpiryDate = moment(e.start).format('DD/MM/YYYY'); }
+  selectedDlIssue(e) { this.entity.driversLicenseIssueDate = moment(e.start).format('DD/MM/YYYY'); }
+  selectedDlExp(e) { this.entity.driversLicenseExpiryDate = moment(e.start).format('DD/MM/YYYY'); }
+
+  // ===== CCCD =====
+  // Hết hạn theo Luật Căn cước: đổi thẻ khi đủ 14/25/40/60 tuổi; cấp trong 2 năm trước mốc
+  // thì dùng tới mốc kế tiếp; cấp từ 58 tuổi -> không thời hạn (null).
+  private _calcIdExpiry(): string {
+    const dob = moment(this.entity?.dateOfBirth, FormatContstants.DATEVN, true);
+    const iss = moment(this.entity?.issueedDate, FormatContstants.DATEVN, true);
+    if (!dob.isValid() || !iss.isValid()) return null;
+    for (const age of [14, 25, 40, 60]) {
+      if (iss.isBefore(dob.clone().add(age - 2, 'years'))) return dob.clone().add(age, 'years').format('DD/MM/YYYY');
+    }
+    return null;
+  }
+
+  // chỉ ghi đè khi ô đang trống hoặc vẫn là giá trị tự tính lần trước (HR sửa tay thì giữ)
+  private _refreshIdExpiry() {
+    const calc = this._calcIdExpiry();
+    if (!this.entity.idExpiryDate || this.entity.idExpiryDate === this._autoIdExpiry) this.entity.idExpiryDate = calc;
+    this._autoIdExpiry = calc;
+  }
+
+  get idExpiryNone(): boolean {   // đủ dữ liệu mà không có mốc -> thẻ không thời hạn
+    return !this.entity?.idExpiryDate
+      && moment(this.entity?.dateOfBirth, FormatContstants.DATEVN, true).isValid()
+      && moment(this.entity?.issueedDate, FormatContstants.DATEVN, true).isValid()
+      && !this._calcIdExpiry();
+  }
+
+  get cccdFormatError(): boolean {
+    const v = (this.entity?.idNumber || '').trim();
+    return !!v && !/^\d{12}$/.test(v);
+  }
+
+  // Số CCCD: 3 số tỉnh + 1 số thế kỷ/giới tính (0/1 = Nam/Nữ 1900s, 2/3 = 2000s...) + 2 số cuối năm sinh
+  get cccdWarning(): string {
+    const v = (this.entity?.idNumber || '').trim();
+    if (!/^\d{12}$/.test(v)) return null;
+    const code = +v[3];
+    const male = code % 2 === 0;
+    const year = 1900 + Math.floor(code / 2) * 100 + +v.substr(4, 2);
+    const diff: string[] = [];
+    if (this.entity.sex != null && this.entity.sex !== male) diff.push(`giới tính theo số CCCD là ${male ? 'Nam' : 'Nữ'}`);
+    const dob = moment(this.entity.dateOfBirth, FormatContstants.DATEVN, true);
+    if (dob.isValid() && dob.year() !== year) diff.push(`năm sinh theo số CCCD là ${year}`);
+    return diff.length ? 'Không khớp hồ sơ: ' + diff.join(', ') + '.' : null;
+  }
+
+  // ===== Hạn giấy tờ: đỏ = đã hết hạn, vàng = còn ≤ 30 ngày =====
+  expiryDays(v: string): number {
+    const m = moment(v, FormatContstants.DATEVN, true);
+    return m.isValid() ? m.diff(moment().startOf('day'), 'days') : null;
+  }
+  expiryClass(v: string): string {
+    const d = this.expiryDays(v);
+    return d == null ? '' : d < 0 ? 'exp-expired' : d <= 30 ? 'exp-soon' : '';
+  }
 
   // bỏ tick nuôi con nhỏ -> xóa ngày sinh con (khỏi gửi lệch)
   onToggleNursing() { if (!this.entity.isNursingChild) this.entity.childBirthDate = null; }
