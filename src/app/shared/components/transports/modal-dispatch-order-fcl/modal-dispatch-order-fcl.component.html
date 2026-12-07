@@ -393,6 +393,12 @@
                                   (click)="duplicate(item.shippingTaskItem.id)">
                                   <i class="fa fa-files-o"></i>
                                 </button>
+                                <button *ngIf="entity.refNo" type="button" class="btn btn-info btn-sm"
+                                  title="In Giấy vận tải kiêm Biên bản giao nhận"
+                                  [disabled]="printingTaskId"
+                                  (click)="printTransportPaper(item.shippingTaskId)">
+                                  <i class="fa" [ngClass]="printingTaskId == item.shippingTaskId ? 'fa-spinner fa-spin' : 'fa-print'"></i>
+                                </button>
                               </td>
                             </tr>
                             <tr *ngIf="entity.listDetailed?.length == 0">

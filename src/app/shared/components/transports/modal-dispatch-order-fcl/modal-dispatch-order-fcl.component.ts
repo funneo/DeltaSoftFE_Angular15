@@ -303,6 +303,33 @@ export class ModalDispatchOrderFclComponent implements OnInit {
       );
     }, 50);
   }
+  // In Giấy vận tải kiêm BBGH cho 1 công việc — dùng chung API với modal v2 (BE điền mẫu + dấu treo).
+  printingTaskId: number = null;
+  printTransportPaper(shippingTaskId: number) {
+    if (!this.entity?.refNo || !shippingTaskId || this.printingTaskId) return;
+    this.printingTaskId = shippingTaskId;
+    this.dispatchOrderService.printTransportPaperHtml(this.entity.refNo, shippingTaskId)
+      .subscribe((res: any) => {
+        this.printingTaskId = null;
+        if (res?.code != '200' || !res.data) {
+          this.notificationService.printErrorMessage(res?.message || MessageContstants.SYSTEM_ERROR_MSG);
+          return;
+        }
+        const frame = document.createElement('iframe');
+        frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+        document.body.appendChild(frame);
+        frame.onload = () => {
+          frame.contentWindow.focus();
+          frame.contentWindow.print();
+          setTimeout(() => frame.remove(), 1000);
+        };
+        frame.srcdoc = res.data;
+      }, () => {
+        this.printingTaskId = null;
+        this.notificationService.printErrorMessage(MessageContstants.SYSTEM_ERROR_MSG);
+      });
+  }
+
   duplicate(id: number) {
     this.notificationService.printConfirmationDialog(MessageContstants.DUPLICATE_SHIPPINGTASK, () => {
       this._shippingTaskSerrvice
