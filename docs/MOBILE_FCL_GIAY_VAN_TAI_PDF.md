@@ -38,7 +38,7 @@ Thời gian: khoảng 1–3 giây/phiếu, vì server mở Chrome headless để
 
 ## 3. Nội dung phiếu (để App biết dữ liệu lấy từ đâu)
 
-- **Đầu trang**: logo, tên, MST, địa chỉ, ĐT của **chi nhánh của lệnh**. Kèm **dấu treo** nếu chi nhánh đã có ảnh dấu trên server (hiện chỉ có chi nhánh VT) **và** lệnh ở trạng thái 1..5 (đã giao lái xe → đã chốt). Lệnh bị từ chối thì không có dấu.
+- **Đầu trang**: logo, tên, MST, địa chỉ, ĐT của **chi nhánh của lệnh**. Kèm **dấu treo** nếu chi nhánh đã có ảnh dấu trên server (hiện chỉ có chi nhánh VT). Dấu có ở mọi trạng thái lệnh, in lại bao nhiêu lần cũng được.
 - **Lái xe**: tên/SĐT lấy theo lệnh. CCCD và GPLX lấy từ hồ sơ nhân viên (HR). Lái xe thầu phụ thì để trống.
 - **Mục 5**: T/g KH yêu cầu (xe có mặt tại nhà máy), T/g pick-up cont tại Cảng, T/g trả cont rỗng. Đúng 3 ô cùng tên trên form công việc.
 - **Mục 6**: Thông tin xuất hóa đơn **nâng hạ**.

@@ -351,7 +351,7 @@
                               <th>Cảng nâng/hạ </th>
                               <th>T/g KH yêu cầu</th>
                               <th>Loại container</th>
-                              <th>Số Containter</th>
+                              <th>Số Container / Seal</th>
                               <th>Mã tham chiếu</th>
                               <th></th>
                             </tr>
@@ -381,10 +381,10 @@
                                   HH:mm'}}</span>
                               </td>
                               <td>{{item.shippingTaskItem.contType}}</td>
-                              <td>{{item.shippingTaskItem.referCode}}</td>
                               <td><span>{{item.shippingTaskItem.containerNumber}}</span>
                                 <br><span>{{item.shippingTaskItem.sealNumber}}</span>
                               </td>
+                              <td>{{item.shippingTaskItem.referCode}}</td>
                               <td style="width:18%">
                                 <button *ngIf="(!flagXem && entity.status<3) || admin_permission" type="button"
                                   class="btn btn-warning btn-sm" (click)="deleteWorkflow(item)">
