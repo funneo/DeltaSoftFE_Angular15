@@ -4,6 +4,7 @@
 - Anh duyệt chạm modal cũ (chỉ THÊM): `modal-dispatch-order-fcl` bảng công việc thêm nút in (`fa-print`) sau nút nhân bản + hàm `printTransportPaper` chép từ v2 (cùng API `PrintTransportPaperHtml`, in qua iframe srcdoc).
 - SQL/BE KHÔNG đổi: `SP_DispatchOrderFCL_GetForPrint` không lọc `IsLegacy`, chỉ đọc cột DispatchOrderFCL + ShippingTask, kiểm công việc qua `DispatchOrderFclDetailed` → lệnh cũ dùng được; App gọi PDF cho lệnh cũ cũng chạy.
 - **Dấu treo — thư mục mặc định (NewAPI `f5d76b5`, 08/12):** `FclPrint:SealFolder` bỏ trống/tương đối → `<thư mục API>\PrintSeals\{BranchCode}.png` (AppContext.BaseDirectory); tuyệt đối giữ nguyên. Prod chỉ cần tạo `PrintSeals\VT.png` cạnh `API.dll`, không sửa appsettings. CẢNH BÁO: publish bật "Remove additional files" sẽ xóa thư mục → mất dấu im lặng. BE-only, cần redeploy API.
+- **Deploy server (08/12):** phiếu in có dấu nhưng mất logo → server thiếu `<thư mục API>\Templates\Print\logo-delta.png` (có trong git + publish output, chỉ do chép thiếu). Chép đủ thư mục publish, chỉ cần `PrintSeals` + `Templates\Print` là in đủ. Doc App `docs/MOBILE_FCL_GIAY_VAN_TAI_PDF.md` cập nhật: dùng cho cả lệnh cũ + SealFolder mặc định.
 - Lệnh cũ có thể trống CCCD/GPLX (DriverId không trỏ Employee) hoặc người giao/nhận, HĐ nâng hạ — in ô trống, không lỗi. FE cần `ng build` + deploy.
 
 ## Phiên 2026-12-07 (khuya) — HOTFIX: view dựng trên Employee lệch cột sau SQL HR — ✅ ĐÃ CHẠY, đã verify
