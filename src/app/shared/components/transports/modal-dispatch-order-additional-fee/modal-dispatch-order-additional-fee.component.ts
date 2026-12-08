@@ -37,6 +37,7 @@ export class ModalDispatchOrderAdditionalFeeComponent implements OnInit {
   public flagSave: boolean = false;
   public userLoged: Profile;
   public listFee: Fee[];
+  private readonly FUEL_FEE_ID = 666; // CP02037 - Chi phí dầu cấp phiếu (lít)
   public listEmployee: Employee[];
   closing_permission: boolean = false;
   maskNumber = UtilityService.maskNumber;
@@ -139,6 +140,8 @@ export class ModalDispatchOrderAdditionalFeeComponent implements OnInit {
               revenueGroupName: fee.revenueGroupName,
               isDef: fee.isDef
             };
+            // 08/12/2026: không cho chọn phí dầu cấp phiếu (lít) — dầu do dGas3 quản lý, giữ trong list để phiếu cũ hiện tên
+            (newFee as any).disabled = fee.id === this.FUEL_FEE_ID;
             return newFee;
           });
         }
@@ -185,6 +188,10 @@ export class ModalDispatchOrderAdditionalFeeComponent implements OnInit {
 
   saveChange(form: NgForm) {
     if (form.valid && !this.flagSave) {
+      if (this.entity.detaileds?.some(_ => _.feeId == this.FUEL_FEE_ID)) {
+        this.notificationService.printErrorMessage('Phiếu bổ sung chi phí không được có chi phí dầu (CP02037), vui lòng xóa dòng này.');
+        return;
+      }
       //Kiểm tra nếu có thông tin phí thuê ngoài và chi phí thì phải có thông tin về mã phí, tiền>0
       if (this.entity.detaileds.length > 0) {
         this.entity.detaileds.forEach((item) => {
