@@ -1,5 +1,12 @@
 # Completed Features
 
+## Phiên 2026-12-08 — Giấy vận tải: khung "Đã xác nhận nhận lệnh" + đầu trang + báo giá; Fix chốt dầu truncate — NewAPI COMMIT, ✅ SQL ĐÃ CHẠY
+- **Khung xác nhận lái xe** (cột NGƯỜI VẬN TẢI): "ĐÃ XÁC NHẬN NHẬN LỆNH / Lái xe: tên · SĐT / Qua App Delta-ERP lúc dd/MM/yyyy HH:mm" + tick xanh. KHÔNG ghi "Signature valid" (không phải chữ ký số). Điều kiện: status ≥ 2, log `Tbl_DispatchOrderFCLStatusLog` ActionType 1 (IsReject=0) mới nhất có `V_Users.EmployeeId = DriverId` hiện tại, không phải xe ngoài. Lệnh cũ/chưa nhận → trống ký tay. Ngày ký cột vận tải `{NgayKyVanTai}` = ngày lập lệnh.
+- **Đầu trang:** logo ra giữa, 105px (gấp 1,5), bỏ tên/MST/địa chỉ/ĐT; dấu treo góc trái. **Mục 6** viết hoa đầu mỗi dòng (BE `UpperFirstEachLine`).
+- **Hợp đồng/Báo giá:** không có HĐ mà có báo giá (≈85% lô hàng) → "Báo giá số: QuotationNo (trống → QuotationId) Ngày: QuotationCustomer.SDate". SP `SP_DispatchOrderFCL_GetForPrint` ALTER thêm 2 cột cuối SoBaoGia/NgayBaoGia; nhãn mẫu `{NhanHopDong}`.
+- SQL đã chạy: `Migration_FCL_GiayVanTai_XacNhanLaiXe_20261208.sql`, `Fix_FCL_GiayVanTai_Logo105_20261208.sql`, `Migration_FCL_GiayVanTai_BaoGia_20261208.sql`.
+- **Fix chốt dầu** "String or binary data would be truncated … @Detaileds": dòng Định mức lệnh (C) mang `MergeJobId` (job gộp, VD VT2611/5476 = 74 ký tự; 2026 có 887 lệnh > 50) mà TVP `TypeDriverFuelClosingDetail` + cột `Tbl_DriverFuelClosingDetail.MergeJobId` chỉ 50 → nới 500 (DROP 2 SP Create/Update → tạo lại type → tạo lại SP nguyên văn). `Fix_DriverFuelClosing_MergeJobId_Length_20261208.sql` ĐÃ CHẠY, không cần deploy.
+
 ## Phiên 2026-12-07 (khuya) — Giấy vận tải kiêm BBGH cho cả lệnh FCL CŨ (legacy) — FE COMMIT
 - Anh duyệt chạm modal cũ (chỉ THÊM): `modal-dispatch-order-fcl` bảng công việc thêm nút in (`fa-print`) sau nút nhân bản + hàm `printTransportPaper` chép từ v2 (cùng API `PrintTransportPaperHtml`, in qua iframe srcdoc).
 - SQL/BE KHÔNG đổi: `SP_DispatchOrderFCL_GetForPrint` không lọc `IsLegacy`, chỉ đọc cột DispatchOrderFCL + ShippingTask, kiểm công việc qua `DispatchOrderFclDetailed` → lệnh cũ dùng được; App gọi PDF cho lệnh cũ cũng chạy.

@@ -1,5 +1,10 @@
 # Pending / In-Progress Work
 
+## ▶ 2026-12-08 — Giấy vận tải: xác nhận lái xe + logo giữa + báo giá — ✅ SQL ĐÃ CHẠY, ✅ COMMIT NewAPI; chi tiết done.md
+1. ⚠ ⬜ **Publish BE NGAY** (tắt API → publish): mẫu DB đã có `{XacNhanLaiXe}`/`{NgayKyVanTai}`/`{NhanHopDong}` — BE cũ in ra nguyên chữ.
+2. ⬜ Test: lệnh v2 lái xe đã nhận → có khung; chưa nhận → trống; lệnh cũ → trống nhưng có ngày; lô hàng chỉ có báo giá → "Báo giá số"; mục 6 viết hoa; PDF App.
+3. ⬜ Chốt dầu: lưu lại phiếu xe 15H-056.29 kỳ 01–30/11 (lỗi truncate đã fix bằng SQL).
+
 ## ▶ 2026-12-07 — HR CCCD/GPLX + Giấy vận tải kiêm BBGH — ✅ COMMIT NewAPI + FE, ✅ SQL ĐÃ CHẠY, chi tiết done.md
 1. ✅ SQL HR + BBGH đã chạy (tối 07/12 thấy SP_DispatchOrderFCL_GetForPrint + PrintForm Type 6 trên DB). Dấu treo giờ in MỌI trạng thái lệnh; localhost đã test thấy phiếu (cần restart API để nhận fix dấu).
 2. ⬜ Server API: chép `VT.png` vào thư mục dấu + thêm `"FclPrint": { "SealFolder": "...", "ChromePath": "" }` vào appsettings.json; kiểm tra có Chrome/Edge (khác đường dẫn mặc định thì điền ChromePath).
