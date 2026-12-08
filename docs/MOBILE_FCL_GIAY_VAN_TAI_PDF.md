@@ -1,4 +1,6 @@
-# App — In "Giấy vận tải kiêm Biên bản giao nhận" (PDF) theo công việc của lệnh FCL v2
+# App — In "Giấy vận tải kiêm Biên bản giao nhận" (PDF) theo công việc của lệnh FCL
+
+> Dùng được cho **cả lệnh FCL v2 và lệnh FCL cũ (legacy)**, cùng endpoint và cùng tham số.
 
 > Trả lời `PROMPT_BE_FCL_SHIPPING_TASK_PRINT.md`. Mỗi công việc (`shippingTaskId`) trong lệnh in ra **1 phiếu**.
 > Server dựng PDF từ mẫu HTML lưu trong DB (bảng `PrintForm`, Type 6). Khi đổi mẫu thì **không phải phát hành lại app**.
@@ -19,8 +21,9 @@ Header: `Authorization: Bearer <JWT>`, `Content-Type: application/json`
 }
 ```
 
-- `refNo`: số lệnh, tức `refNo` của `GetByRefNoWithTO`.
-- `shippingTaskId`: lấy từ `listDetailed[i].shippingTaskId` của lệnh đó.
+- `refNo`: số lệnh (lệnh v2: `refNo` của `GetByRefNoWithTO`; lệnh cũ: `refNo` của lệnh cũ).
+- `shippingTaskId`: lấy từ `listDetailed[i].shippingTaskId` của lệnh đó (lệnh cũ cũng có `listDetailed`).
+- Lệnh cũ có thể thiếu một số thông tin (CCCD/GPLX lái xe, người giao/nhận, hóa đơn nâng hạ). Các ô đó in ra để trống, không báo lỗi.
 - Quyền giống `GetByRefNoWithTO`: chỉ cần đăng nhập và tokenKey hợp lệ, không yêu cầu quyền chức năng riêng.
 
 ## 2. Kết quả
@@ -50,4 +53,4 @@ Muốn phiếu đổi nội dung, sửa dữ liệu trên lệnh/công việc r�
 
 - `DinkToPdf` có trong csproj nhưng **chưa đăng ký** và không có thư viện native, nên không dùng được. `Aspose.Words` chưa có license, nếu dùng thì PDF sẽ dính watermark. Vì vậy BE dùng **PuppeteerSharp + Chrome/Edge cài sẵn trên server**.
 - Code: `Services/FclPrint/FclTransportPaperService.cs`, SP `SP_DispatchOrderFCL_GetForPrint`.
-- Cấu hình: `FclPrint:SealFolder` (thư mục ảnh dấu `{BranchCode}.png`) và `FclPrint:ChromePath`. Nếu để trống ChromePath, BE tự tìm Chrome/Edge ở đường dẫn mặc định.
+- Cấu hình: `FclPrint:SealFolder` (thư mục ảnh dấu `{BranchCode}.png`; để trống hoặc ghi đường dẫn tương đối thì tính từ thư mục chạy API, mặc định `<thư mục API>\PrintSeals`) và `FclPrint:ChromePath`. Nếu để trống ChromePath, BE tự tìm Chrome/Edge ở đường dẫn mặc định.
