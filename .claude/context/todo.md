@@ -1,5 +1,12 @@
 # Pending / In-Progress Work
 
+## ▶ 2026-12-08 (2) — dGas3 gửi nguyên RefNo + Phiếu bổ sung chi phí bỏ dầu — ✅ COMMIT NewAPI + FE; chi tiết done.md
+1. ⬜ Tắt API → publish BE; `ng build` FE → deploy.
+2. ⬜ Báo Innvie: complete không giải mã `%2F` trong mã lệnh (ví dụ `TEST-DELTA-20261208/01` trên dev: start 200 created, complete 404 TransportOrderNotFound). Bỏ qua chuyến test treo inProgress.
+3. ⬜ Báo Innvie khai báo 5 xe/lái xe (NV01217/1218/1219/1223/1228); sửa biển `29C- 361.29` trong danh mục xe.
+4. ⬜ Sau khi Innvie sửa: làm cách gửi lại theo luồng start/complete cho 812 dòng lỗi complete + ~1.700 dòng 401 (28/11–05/12) — BE-only.
+5. ❓ Có chặn thêm CP02126 (949, Chi phí dầu DO) ở phiếu bổ sung chi phí không.
+
 ## ▶ 2026-12-08 — Giấy vận tải: xác nhận lái xe + logo giữa + báo giá — ✅ SQL ĐÃ CHẠY, ✅ COMMIT NewAPI; chi tiết done.md
 1. ⚠ ⬜ **Publish BE NGAY** (tắt API → publish): mẫu DB đã có `{XacNhanLaiXe}`/`{NgayKyVanTai}`/`{NhanHopDong}` — BE cũ in ra nguyên chữ.
 2. ⬜ Test: lệnh v2 lái xe đã nhận → có khung; chưa nhận → trống; lệnh cũ → trống nhưng có ngày; lô hàng chỉ có báo giá → "Báo giá số"; mục 6 viết hoa; PDF App.

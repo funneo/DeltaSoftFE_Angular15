@@ -1,5 +1,13 @@
 # Completed Features
 
+## Phiên 2026-12-08 (2) — dGas3: soi lỗi complete + gửi nguyên RefNo; Phiếu bổ sung chi phí bỏ dầu — NewAPI + FE COMMIT (BE cần publish, FE cần ng build)
+- **Kiểm DB (chỉ đọc):** server đang gửi Innvie **dev** (key dev). Từ 06/12 start OK (247 `created`), complete **0 thành công**: 812 dòng 404 `TransportOrderNotFound` "The Transport Order has not been started in Dispatch". 29 dòng start lỗi "driver or vehicle could not be resolved" (5 xe/NV mới NV01217–NV01228; biển `29C- 361.29` thừa dấu cách trong danh mục xe mình).
+- **Nguyên nhân complete (đã tái hiện trên dev, mã test `TEST-DELTA-20261208/01`, NV046/29C-522.94):** mã lệnh có `/`; complete đặt mã trên URL nên `Uri.EscapeDataString` → `%2F` (đúng tài liệu v1.3 "URL-encode") nhưng Innvie KHÔNG giải mã → không tìm thấy. `%2f`, `%252F`, `/` trần đều hỏng. Mã không có `/` (test 05/12) thì chạy. → **Innvie phải sửa**. Dòng lỗi SentStatus=3 không tự gửi lại; nút Gửi lại F047 vẫn đi API cũ.
+- **Gửi nguyên RefNo (anh chốt):** `Dgas3DispatchOrderSyncService` + `Dgas3FclSyncService` bỏ tiền tố `DO-`/`FCL-`/`FCLLGC-` → `TransportOrderCode = refNo`. RefNo lệnh thường và FCL không trùng nhau (đã kiểm). Lệnh đã có dòng outbound giữ mã cũ (đọc lại từ DB, chuyến bên Innvie đã start bằng mã đó).
+- **Phiếu bổ sung chi phí — không còn dầu (anh chốt):** chặn phí **666 = CP02037 "Chi phí dầu cấp phiếu (lít)"**. FE `modal-dispatch-order-additional-fee`: option dầu `disabled` (giữ trong list để phiếu cũ hiện tên) + chặn Lưu nếu có dòng dầu. BE `DispatchOrderAdditionalFeeController` Create/Update trả 400 nếu có FeeId 666; **bỏ gọi `SyncAdditionalFeeAcceptedAsync`** khi duyệt (Status=3) → AF không gửi Innvie nữa, chỉ lệnh vận chuyển. Từ 01/11 chỉ 2 phiếu có dầu, đều đã duyệt → không phiếu nào kẹt. CP02126 (949, dầu DO tiền) chưa chặn — chờ anh.
+- Verify: `dotnet build` 0 lỗi (build ra scratch vì IIS Express khóa DLL), `tsc --noEmit` 0 lỗi.
+
+
 ## Phiên 2026-12-08 — Giấy vận tải: khung "Đã xác nhận nhận lệnh" + đầu trang + báo giá; Fix chốt dầu truncate — NewAPI COMMIT, ✅ SQL ĐÃ CHẠY
 - **Khung xác nhận lái xe** (cột NGƯỜI VẬN TẢI): "ĐÃ XÁC NHẬN NHẬN LỆNH / Lái xe: tên · SĐT / Qua App Delta-ERP lúc dd/MM/yyyy HH:mm" + tick xanh. KHÔNG ghi "Signature valid" (không phải chữ ký số). Điều kiện: status ≥ 2, log `Tbl_DispatchOrderFCLStatusLog` ActionType 1 (IsReject=0) mới nhất có `V_Users.EmployeeId = DriverId` hiện tại, không phải xe ngoài. Lệnh cũ/chưa nhận → trống ký tay. Ngày ký cột vận tải `{NgayKyVanTai}` = ngày lập lệnh.
 - **Đầu trang:** logo ra giữa, 105px (gấp 1,5), bỏ tên/MST/địa chỉ/ĐT; dấu treo góc trái. **Mục 6** viết hoa đầu mỗi dòng (BE `UpperFirstEachLine`).
