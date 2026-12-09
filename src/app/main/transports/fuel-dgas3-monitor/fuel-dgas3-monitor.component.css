@@ -1,0 +1,18 @@
+table {
+  border-collapse: collapse;
+  border: 1px solid rgba(109, 107, 107, 0.445);
+}
+table th, table td {
+  border: 1px solid rgba(99, 97, 97, 0.589);
+  padding: 2px 4px;
+}
+.box-chieu-cao>.box-body {
+  height: calc(100vh - 185px);
+}
+thead tr:nth-child(1) th { background: #dcefe5f6; position: sticky; top: 0px; z-index: 10; }
+.nowrap { white-space: nowrap; }
+.cot-loi { min-width: 260px; max-width: 420px; font-size: 12px; }
+.ghi-chu { margin-top: 4px; font-size: 12px; color: #666; }
+@media (max-width: 650px) {
+  .box-chieu-cao>.box-body { height: calc(100vh - 350px); }
+}

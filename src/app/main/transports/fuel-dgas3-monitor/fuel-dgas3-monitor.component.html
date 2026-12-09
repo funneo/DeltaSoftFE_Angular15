@@ -1,0 +1,105 @@
+<div class="box box-primary box-chieu-cao">
+  <div class="row">
+    <div class="box-header with-border">
+      <div class="col-md-2">
+        <h3 class="box-title">Theo dõi tích hợp dGas3</h3>
+      </div>
+      <div class="col-md-2">
+        <input type="text" daterangepicker [options]="dateOptions" (selected)="selectedDate($event)" class="form-control" />
+      </div>
+      <div class="col-md-2">
+        <ng-select [items]="listStatus" bindLabel="text" bindValue="value" [(ngModel)]="sentStatus"
+          (change)="timKiem()" placeholder="Trạng thái: tất cả"></ng-select>
+      </div>
+      <div class="col-md-2">
+        <ng-select [items]="listSourceType" bindLabel="text" bindValue="value" [(ngModel)]="sourceType"
+          (change)="timKiem()" placeholder="Loại lệnh: tất cả"></ng-select>
+      </div>
+      <div class="col-md-2">
+        <div class="input-group">
+          <input type="text" class="form-control" (keyup.enter)="timKiem()" [(ngModel)]="keyword"
+            placeholder="Số lệnh, biển số" />
+          <span class="input-group-btn">
+            <button class="btn btn-info btn-flat btn-sm" type="button" (click)="timKiem()">
+              <i class="fa fa-search"></i>
+            </button>
+          </span>
+        </div>
+      </div>
+      <div class="col-md-2 text-right">
+        <button class="btn btn-warning btn-sm" (click)="resendBulkConfirm()" [disabled]="bulkRunning || !golive"
+          appPermission appFunction="F047" appAction="UPDATE">
+          <i class="fa" [ngClass]="bulkRunning ? 'fa-spinner fa-spin' : 'fa-repeat'"></i> Gửi lại tất cả dòng lỗi
+        </button>
+      </div>
+      <div class="col-md-12 ghi-chu">
+        <span>Đang gửi: <b [class.text-success]="isProd" [class.text-warning]="!isProd">{{ isProd ? 'PROD' : 'DEV' }}</b>. </span>
+        <span *ngIf="golive">Chỉ gửi lại dòng lỗi có lần gửi cuối từ golive <b>{{ golive | date: 'HH:mm dd/MM/yyyy' }}</b>.
+          Mỗi lần bấm "Gửi lại tất cả" xử lý tối đa {{ bulkTake }} dòng.</span>
+        <span *ngIf="!golive" class="text-danger">Chưa cấu hình mốc golive dGas3 (AppSettings:Dgas3GoliveLocal) — gửi lại đang bị khóa.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="box-body table-responsive no-padding">
+    <table class="table table-bordered table-hover">
+      <thead>
+        <tr>
+          <th>Số lệnh</th>
+          <th>Loại</th>
+          <th>Lái xe</th>
+          <th>Biển số</th>
+          <th class="text-right">Lít</th>
+          <th>Giờ start</th>
+          <th>Trạng thái</th>
+          <th>HTTP</th>
+          <th>Lỗi / kết quả</th>
+          <th class="text-center">Lần gửi</th>
+          <th>Gửi cuối</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of list">
+          <td class="nowrap">{{ item.sourceRefNo }}</td>
+          <td class="nowrap">{{ sourceText(item.sourceType) }}</td>
+          <td class="nowrap">{{ item.driverCode }} - {{ item.driverName }}</td>
+          <td class="nowrap">{{ item.licensePlate }}</td>
+          <td class="text-right">{{ item.eligibleFuelLiters | number: '1.0-3' }}</td>
+          <td class="nowrap">{{ item.startLocal | date: 'dd/MM/yyyy HH:mm' }}</td>
+          <td><span [ngClass]="statusClass(item.sentStatus)">{{ statusText(item.sentStatus) }}</span></td>
+          <td>{{ item.httpStatusCode }}</td>
+          <td class="cot-loi">{{ item.sentStatus == 1 ? item.outcomeExternal : item.errorMessage }}</td>
+          <td class="text-center">{{ item.retryCount }}</td>
+          <td class="nowrap">{{ item.lastAttemptDate | date: 'dd/MM/yyyy HH:mm' }}</td>
+          <td class="nowrap">
+            <button *ngIf="item.canResend" class="btn btn-xs btn-warning" (click)="resend(item)" [disabled]="item.sending || bulkRunning"
+              appPermission appFunction="F047" appAction="UPDATE">
+              <i class="fa" [ngClass]="item.sending ? 'fa-spinner fa-spin' : 'fa-repeat'"></i> Gửi lại
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="list?.length == 0">
+          <td colspan="100%">{{ loading ? 'Đang tải...' : 'Không có bản ghi nào được tìm thấy!' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box-footer no-padding">
+    <div *ngIf="list?.length > 0" class="col-md-12 footer-phantrang">
+      <div class="row">
+        <div class="col-md-5">
+          <div class="dataTables_info"><span>Tổng số bản ghi: {{ totalRows }}</span></div>
+        </div>
+        <div class="col-md-7 text-right">
+          <div class="page">
+            <pagination [totalItems]="totalRows" [(ngModel)]="pageIndex" [maxSize]="5" (pageChanged)="pageChanged($event)"
+              [itemsPerPage]="pageSize" previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;">
+            </pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
