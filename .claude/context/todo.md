@@ -1,10 +1,12 @@
 # Pending / In-Progress Work
 
 ## ▶ 2026-12-09 — BE chỉ gọi SP + dGas3 complete mã trong body — ✅ COMMIT NewAPI `701c29b` `127125f`; chi tiết done.md
-1. ⚠ ⬜ Chạy `Migration_BE_InlineSqlToSP_20261209.sql` (login delta.erp) **TRƯỚC** → tắt API → publish BE (gồm cả bản 08/12).
-2. ⬜ Test: chốt 1 lệnh có `/` trong RefNo → `Tbl_FuelDgas3Outbound` OutcomeExternal = `completed`; in giấy vận tải lệnh FCL cũ có lái xe đã nhận → có khung xác nhận.
-3. ❓ Làm chức năng gửi lại theo luồng start/complete cho 812 dòng complete lỗi + ~1.700 dòng 401 (28/11–05/12) — chờ anh ok.
-4. ⬜ Hạ quyền `delta.erp` về EXECUTE-only (GRANT EXECUTE ON SCHEMA::dbo thì 16 SP mới tự có quyền). VisBot còn ~17 SQL inline — chuyển khi làm tiếp.
+1. ⚠ ⬜ Chạy **bản mới nhất** `Migration_BE_InlineSqlToSP_20261209.sql` (15 SP, có IsClosed) + `Migration_FuelDgas3_GetForResend_20261209.sql` (login delta.erp) **TRƯỚC** → tắt API → publish BE (gồm cả bản 08/12) + `ng build` FE. **Làm vào buổi TỐI trước 12/12** (ban ngày không được tắt hệ thống).
+2. ⬜ Cùng lúc deploy tối đó, server `appsettings.json` thêm 3 khóa: `"Dgas3GoliveLocal": "2026-12-12 13:00"`, `"Dgas3ProdBaseUrl": "https://api-delta.innvie.vn"`, `"Dgas3ProdApiKey": "<key prod>"`. Giữ nguyên `Dgas3BaseUrl`/`Dgas3ApiKey` = DEV. **Đúng 13:00 12/12 BE tự chuyển sang PROD, không sửa config, không restart.** Kiểm tra ở F047: dòng "Đang gửi: PROD".
+3. ⬜ Test: chốt 1 lệnh có `/` trong RefNo → `completed`; in giấy vận tải FCL cũ có khung xác nhận; màn F047 (menu Theo dõi tích hợp dGas3) lọc + Gửi lại (sau golive).
+3b. ✅ (09/12) Gửi lại dòng lỗi start/complete + màn F047 — anh chốt chỉ dòng lỗi sau golive, dữ liệu trước bỏ hết. Xóa hẳn API cũ transport-order-completions.
+3c. ❓ Endpoint nhận vào `Garages/transport-order-completions/search` (Innvie tra cứu mình) — giữ hay xóa.
+4. ⬜ Hạ quyền `delta.erp` về EXECUTE-only (GRANT EXECUTE ON SCHEMA::dbo thì 15 SP mới tự có quyền). VisBot còn ~17 SQL inline — chuyển khi làm tiếp.
 
 ## ▶ 2026-12-08 (2) — dGas3 gửi nguyên RefNo + Phiếu bổ sung chi phí bỏ dầu — ✅ COMMIT NewAPI + FE; chi tiết done.md
 1. ⬜ Tắt API → publish BE; `ng build` FE → deploy.
@@ -80,7 +82,7 @@ Luồng job (quét 1–2 phút): (A) FRO đã gán lệnh + lệnh có xe ⇒ `/
 - ✅ **ĐÃ CHẠY CẢ 4 SQL** (18/11): `Security_UserRole_InlineSQL_to_SP` (16 SP) + `Security_Fix_SP_AttachFiles` (hardening) + `Security_Incident` (khóa arx*) + `Security_ResetDefaultPassword` (đổi mật khẩu chung).
 - ⬜ **REDEPLOY API `f14169f`** → test E2E: đăng nhập; đổi mật khẩu người khác → 403; non-Admin reset Admin → 403; gán/gỡ role; xem chi tiết user (không còn hash). Bản vá phân quyền CHỈ hiệu lực sau redeploy.
 - ⬜ **Rà quét SP còn dynamic SQL** (`EXEC(@...)`) tìm injection khác — làm trước khi hạ quyền DB.
-- ✅ (09/12, 16 chỗ — xem đầu file) **Chuyển nốt 5 file inline SQL → SP** (để hạ quyền DB về EXEC-only): CountryRepository (SELECT Country), FeeCodeRepository (SELECT FeeCodes), Dgas3AdditionalFeeSyncService, Dgas3DispatchOrderSyncService, Dgas3FclSyncService. Rồi mới soạn .sql revoke db_owner/datareader/writer/ddladmin + GRANT EXECUTE ON SCHEMA::dbo cho `delta.erp`.
+- ✅ (09/12, 15 chỗ — xem đầu file) **Chuyển nốt 5 file inline SQL → SP** (để hạ quyền DB về EXEC-only): CountryRepository (SELECT Country), FeeCodeRepository (SELECT FeeCodes), Dgas3AdditionalFeeSyncService, Dgas3DispatchOrderSyncService, Dgas3FclSyncService. Rồi mới soạn .sql revoke db_owner/datareader/writer/ddladmin + GRANT EXECUTE ON SCHEMA::dbo cho `delta.erp`.
 - ⬜ **Xoay secret còn lại**: DB password, Api-Key, AWS, FCM; cập nhật Tokens:Key ở `PublishNet9/appsettings.json`; restart cả 2 API; chặn IP 180.178.51.186.
 - ⬜ **Đợt 1 còn lại**: FallbackPolicy + khóa ~19 controller mở (danh sách trong plan doc).
 - ❓ Đợt 2–3 (token 2 lớp + security stamp RAM, [IpAllowlist], trigger chặn ghi đè hàng loạt Users, lockout theo username, ép đổi mật khẩu lần đầu, 2FA Admin/IT, cảnh báo realtime) — chờ anh duyệt thứ tự.
