@@ -6,6 +6,8 @@ import * as moment from 'moment';
 import { PageChangedEvent } from 'ngx-bootstrap/pagination';
 import { Subscription } from 'rxjs';
 
+const MaxRows = 100000; // lấy hết theo khoảng ngày, server không phân trang
+
 // F047 — Theo dõi tích hợp dGas3 (Innvie): danh sách dòng gửi start/complete + gửi lại dòng lỗi.
 // Chỉ gửi lại dòng lỗi có lần gửi cuối từ mốc golive (BE khóa theo AppSettings:Dgas3GoliveLocal).
 @Component({
@@ -19,6 +21,8 @@ export class FuelDgas3MonitorComponent implements OnInit {
   totalRows = 0;
   keyword = '';
   list: FuelDgas3Outbound[] = [];
+  listFilter: FuelDgas3Outbound[] = [];   // bảng hiển thị = list sau lọc cột (lọc trong trang đang xem)
+  colFilter: { [k: string]: string } = {};
   busy: Subscription;
   loading = false;
   bulkRunning = false;
@@ -73,18 +77,24 @@ export class FuelDgas3MonitorComponent implements OnInit {
     this.loadData();
   }
 
+  // Phân trang ở FE: dữ liệu đã lấy hết theo khoảng ngày + từ khóa, chỉ cắt trang để hiển thị.
   pageChanged(event: PageChangedEvent): void {
     this.pageIndex = event.page;
-    this.loadData();
   }
 
+  get pagedList(): FuelDgas3Outbound[] {
+    const start = (this.pageIndex - 1) * this.pageSize;
+    return this.listFilter.slice(start, start + this.pageSize);
+  }
+
+  // Lấy HẾT dòng theo khoảng ngày + từ khóa (server không phân trang); lọc cột + phân trang ở FE.
   loadData(): void {
     this.loading = true;
     this.busy = this.service.getPaging(
-      this.pageIndex, this.pageSize,
+      1, MaxRows,
       moment(this.ngayBatDau).format('YYYY-MM-DD'), moment(this.ngayKetThuc).format('YYYY-MM-DD'),
       this.keyword?.trim() ?? '',
-      { sentStatus: this.sentStatus, sourceType: this.sourceType }
+      {}
     ).subscribe((res: any) => {
       this.loading = false;
       if (res?.code == '200') {
@@ -94,12 +104,36 @@ export class FuelDgas3MonitorComponent implements OnInit {
         }));
         this.totalRows = res.listData || 0;
         this.markCanResend();
+        this.filter();
       } else {
         this.list = [];
+        this.listFilter = [];
         this.totalRows = 0;
         this.notificationService.printErrorMessage(MessageContstants.GETDATA_ERR_MSG + '\n' + (res?.message || res?.code));
       }
     }, _ => this.loading = false);
+  }
+
+  // Lọc theo cột trên toàn bộ dữ liệu đã lấy về. Ngày so theo chuỗi hiển thị dd/MM/yyyy HH:mm.
+  filter(): void {
+    this.pageIndex = 1;
+    const has = (v: any, key: string) => {
+      const f = this.colFilter[key]?.trim().toLowerCase();
+      return !f || (v ?? '').toString().toLowerCase().includes(f);
+    };
+    const dt = (d: any) => d ? moment(d).format('DD/MM/YYYY HH:mm') : '';
+    this.listFilter = this.list.filter(x =>
+      (this.sourceType == null || x.sourceType == this.sourceType)
+      && (this.sentStatus == null || x.sentStatus == this.sentStatus)
+      && has(x.sourceRefNo, 'soLenh')
+      && has(`${x.driverCode ?? ''} - ${x.driverName ?? ''}`, 'laiXe')
+      && has(x.licensePlate, 'bienSo')
+      && has(x.eligibleFuelLiters, 'lit')
+      && has(dt(x.startLocal), 'gioStart')
+      && has(x.httpStatusCode, 'http')
+      && has(x.sentStatus == 1 ? x.outcomeExternal : x.errorMessage, 'loi')
+      && has(x.retryCount, 'lanGui')
+      && has(dt(x.lastAttemptDate), 'guiCuoi'));
   }
 
   // Giống điều kiện BE (Dgas3ResendService.CheckCanResend) — BE vẫn kiểm lại.

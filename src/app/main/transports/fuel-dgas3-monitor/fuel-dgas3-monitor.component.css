@@ -10,6 +10,8 @@ table th, table td {
   height: calc(100vh - 185px);
 }
 thead tr:nth-child(1) th { background: #dcefe5f6; position: sticky; top: 0px; z-index: 10; }
+thead tr.hang-loc th { background: #f4f8f6; position: sticky; top: 24px; z-index: 9; padding: 2px; font-weight: normal; }
+thead tr.hang-loc .form-control { height: 24px; padding: 1px 4px; font-size: 12px; min-width: 50px; }
 .nowrap { white-space: nowrap; }
 .cot-loi { min-width: 260px; max-width: 420px; font-size: 12px; }
 .ghi-chu { margin-top: 4px; font-size: 12px; color: #666; }

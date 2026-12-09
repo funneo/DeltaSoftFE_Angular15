@@ -7,15 +7,7 @@
       <div class="col-md-2">
         <input type="text" daterangepicker [options]="dateOptions" (selected)="selectedDate($event)" class="form-control" />
       </div>
-      <div class="col-md-2">
-        <ng-select [items]="listStatus" bindLabel="text" bindValue="value" [(ngModel)]="sentStatus"
-          (change)="timKiem()" placeholder="Trạng thái: tất cả"></ng-select>
-      </div>
-      <div class="col-md-2">
-        <ng-select [items]="listSourceType" bindLabel="text" bindValue="value" [(ngModel)]="sourceType"
-          (change)="timKiem()" placeholder="Loại lệnh: tất cả"></ng-select>
-      </div>
-      <div class="col-md-2">
+      <div class="col-md-3">
         <div class="input-group">
           <input type="text" class="form-control" (keyup.enter)="timKiem()" [(ngModel)]="keyword"
             placeholder="Số lệnh, biển số" />
@@ -26,7 +18,7 @@
           </span>
         </div>
       </div>
-      <div class="col-md-2 text-right">
+      <div class="col-md-5 text-right">
         <button class="btn btn-warning btn-sm" (click)="resendBulkConfirm()" [disabled]="bulkRunning || !golive"
           appPermission appFunction="F047" appAction="UPDATE">
           <i class="fa" [ngClass]="bulkRunning ? 'fa-spinner fa-spin' : 'fa-repeat'"></i> Gửi lại tất cả dòng lỗi
@@ -58,9 +50,25 @@
           <th>Gửi cuối</th>
           <th></th>
         </tr>
+        <tr class="hang-loc">
+          <th><input class="form-control" [(ngModel)]="colFilter.soLenh" (input)="filter()" /></th>
+          <th><ng-select [items]="listSourceType" bindLabel="text" bindValue="value" [(ngModel)]="sourceType"
+              (change)="filter()" placeholder="Tất cả" appendTo="body"></ng-select></th>
+          <th><input class="form-control" [(ngModel)]="colFilter.laiXe" (input)="filter()" /></th>
+          <th><input class="form-control" [(ngModel)]="colFilter.bienSo" (input)="filter()" /></th>
+          <th><input class="form-control" [(ngModel)]="colFilter.lit" (input)="filter()" /></th>
+          <th><input class="form-control" [(ngModel)]="colFilter.gioStart" (input)="filter()" placeholder="dd/MM" /></th>
+          <th><ng-select [items]="listStatus" bindLabel="text" bindValue="value" [(ngModel)]="sentStatus"
+              (change)="filter()" placeholder="Tất cả" appendTo="body"></ng-select></th>
+          <th><input class="form-control" [(ngModel)]="colFilter.http" (input)="filter()" /></th>
+          <th><input class="form-control" [(ngModel)]="colFilter.loi" (input)="filter()" /></th>
+          <th><input class="form-control" [(ngModel)]="colFilter.lanGui" (input)="filter()" /></th>
+          <th><input class="form-control" [(ngModel)]="colFilter.guiCuoi" (input)="filter()" placeholder="dd/MM" /></th>
+          <th></th>
+        </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let item of list">
+        <tr *ngFor="let item of pagedList">
           <td class="nowrap">{{ item.sourceRefNo }}</td>
           <td class="nowrap">{{ sourceText(item.sourceType) }}</td>
           <td class="nowrap">{{ item.driverCode }} - {{ item.driverName }}</td>
@@ -79,7 +87,7 @@
             </button>
           </td>
         </tr>
-        <tr *ngIf="list?.length == 0">
+        <tr *ngIf="listFilter.length == 0">
           <td colspan="100%">{{ loading ? 'Đang tải...' : 'Không có bản ghi nào được tìm thấy!' }}</td>
         </tr>
       </tbody>
@@ -87,14 +95,14 @@
   </div>
 
   <div class="box-footer no-padding">
-    <div *ngIf="list?.length > 0" class="col-md-12 footer-phantrang">
+    <div *ngIf="listFilter.length > 0" class="col-md-12 footer-phantrang">
       <div class="row">
         <div class="col-md-5">
-          <div class="dataTables_info"><span>Tổng số bản ghi: {{ totalRows }}</span></div>
+          <div class="dataTables_info"><span>Tổng số bản ghi: {{ listFilter.length }}{{ listFilter.length != list.length ? " / " + list.length : "" }}</span></div>
         </div>
         <div class="col-md-7 text-right">
           <div class="page">
-            <pagination [totalItems]="totalRows" [(ngModel)]="pageIndex" [maxSize]="5" (pageChanged)="pageChanged($event)"
+            <pagination [totalItems]="listFilter.length" [(ngModel)]="pageIndex" [maxSize]="5" (pageChanged)="pageChanged($event)"
               [itemsPerPage]="pageSize" previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;">
             </pagination>
           </div>
