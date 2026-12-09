@@ -1,10 +1,12 @@
 # Pending / In-Progress Work
 
-## ▶ 2026-12-09 — BE chỉ gọi SP + dGas3 complete mã trong body — ✅ COMMIT NewAPI `701c29b` `127125f`; chi tiết done.md
+## ▶ 2026-12-09 — BE chỉ gọi SP + dGas3 complete mã trong body — ✅ COMMIT NewAPI `701c29b` `127125f` `0d9b102` + FE `d73a2d8`; chi tiết done.md
 1. ⚠ ⬜ Chạy **bản mới nhất** `Migration_BE_InlineSqlToSP_20261209.sql` (15 SP, có IsClosed) + `Migration_FuelDgas3_GetForResend_20261209.sql` (login delta.erp) **TRƯỚC** → tắt API → publish BE (gồm cả bản 08/12) + `ng build` FE. **Làm vào buổi TỐI trước 12/12** (ban ngày không được tắt hệ thống).
 2. ⬜ Cùng lúc deploy tối đó, server `appsettings.json` thêm 3 khóa: `"Dgas3GoliveLocal": "2026-12-12 13:00"`, `"Dgas3ProdBaseUrl": "https://api-delta.innvie.vn"`, `"Dgas3ProdApiKey": "<key prod>"`. Giữ nguyên `Dgas3BaseUrl`/`Dgas3ApiKey` = DEV. **Đúng 13:00 12/12 BE tự chuyển sang PROD, không sửa config, không restart.** Kiểm tra ở F047: dòng "Đang gửi: PROD".
 3. ⬜ Test: chốt 1 lệnh có `/` trong RefNo → `completed`; in giấy vận tải FCL cũ có khung xác nhận; màn F047 (menu Theo dõi tích hợp dGas3) lọc + Gửi lại (sau golive).
 3b. ✅ (09/12) Gửi lại dòng lỗi start/complete + màn F047 — anh chốt chỉ dòng lỗi sau golive, dữ liệu trước bỏ hết. Xóa hẳn API cũ transport-order-completions.
+3d. ⬜ (10/12) Chạy `NewAPI/migrations/Fix_FCL_GiayVanTai_NhanBaoGiaHopDong_20261210.sql` — giấy vận tải in nhãn chung "Báo giá/Hợp đồng:" (giá trị vẫn ưu tiên HĐ, không có thì báo giá). Chỉ sửa mẫu PrintForm Type 6, không cần deploy.
+3e. ⬜ (10/12) Chạy `NewAPI/migrations/Fix_FuelDgas3Outbound_Search_CteBase_20261210.sql` — F047 báo 500 "Invalid object name 'Base'": SP Search (15/09) dùng CTE cho 2 câu lệnh → chưa từng chạy được (cả endpoint Innvie `Garages/transport-order-completions/search`). ALTER sang #Base, không cần deploy.
 3c. ❓ Endpoint nhận vào `Garages/transport-order-completions/search` (Innvie tra cứu mình) — giữ hay xóa.
 4. ⬜ Hạ quyền `delta.erp` về EXECUTE-only (GRANT EXECUTE ON SCHEMA::dbo thì 15 SP mới tự có quyền). VisBot còn ~17 SQL inline — chuyển khi làm tiếp.
 
