@@ -1,8 +1,14 @@
 # Pending / In-Progress Work
 
+## ▶ 2026-12-09 — BE chỉ gọi SP + dGas3 complete mã trong body — ✅ COMMIT NewAPI `701c29b` `127125f`; chi tiết done.md
+1. ⚠ ⬜ Chạy `Migration_BE_InlineSqlToSP_20261209.sql` (login delta.erp) **TRƯỚC** → tắt API → publish BE (gồm cả bản 08/12).
+2. ⬜ Test: chốt 1 lệnh có `/` trong RefNo → `Tbl_FuelDgas3Outbound` OutcomeExternal = `completed`; in giấy vận tải lệnh FCL cũ có lái xe đã nhận → có khung xác nhận.
+3. ❓ Làm chức năng gửi lại theo luồng start/complete cho 812 dòng complete lỗi + ~1.700 dòng 401 (28/11–05/12) — chờ anh ok.
+4. ⬜ Hạ quyền `delta.erp` về EXECUTE-only (GRANT EXECUTE ON SCHEMA::dbo thì 16 SP mới tự có quyền). VisBot còn ~17 SQL inline — chuyển khi làm tiếp.
+
 ## ▶ 2026-12-08 (2) — dGas3 gửi nguyên RefNo + Phiếu bổ sung chi phí bỏ dầu — ✅ COMMIT NewAPI + FE; chi tiết done.md
 1. ⬜ Tắt API → publish BE; `ng build` FE → deploy.
-2. ⬜ Báo Innvie: complete không giải mã `%2F` trong mã lệnh (ví dụ `TEST-DELTA-20261208/01` trên dev: start 200 created, complete 404 TransportOrderNotFound). Bỏ qua chuyến test treo inProgress.
+2. ✅ (09/12 Innvie đổi complete sang mã trong body, BE đã sửa) Báo Innvie: complete không giải mã `%2F` trong mã lệnh (ví dụ `TEST-DELTA-20261208/01` trên dev: start 200 created, complete 404 TransportOrderNotFound). Bỏ qua chuyến test treo inProgress.
 3. ⬜ Báo Innvie khai báo 5 xe/lái xe (NV01217/1218/1219/1223/1228); sửa biển `29C- 361.29` trong danh mục xe.
 4. ⬜ Sau khi Innvie sửa: làm cách gửi lại theo luồng start/complete cho 812 dòng lỗi complete + ~1.700 dòng 401 (28/11–05/12) — BE-only.
 5. ❓ Có chặn thêm CP02126 (949, Chi phí dầu DO) ở phiếu bổ sung chi phí không.
@@ -74,7 +80,7 @@ Luồng job (quét 1–2 phút): (A) FRO đã gán lệnh + lệnh có xe ⇒ `/
 - ✅ **ĐÃ CHẠY CẢ 4 SQL** (18/11): `Security_UserRole_InlineSQL_to_SP` (16 SP) + `Security_Fix_SP_AttachFiles` (hardening) + `Security_Incident` (khóa arx*) + `Security_ResetDefaultPassword` (đổi mật khẩu chung).
 - ⬜ **REDEPLOY API `f14169f`** → test E2E: đăng nhập; đổi mật khẩu người khác → 403; non-Admin reset Admin → 403; gán/gỡ role; xem chi tiết user (không còn hash). Bản vá phân quyền CHỈ hiệu lực sau redeploy.
 - ⬜ **Rà quét SP còn dynamic SQL** (`EXEC(@...)`) tìm injection khác — làm trước khi hạ quyền DB.
-- ⬜ **Chuyển nốt 5 file inline SQL → SP** (để hạ quyền DB về EXEC-only): CountryRepository (SELECT Country), FeeCodeRepository (SELECT FeeCodes), Dgas3AdditionalFeeSyncService, Dgas3DispatchOrderSyncService, Dgas3FclSyncService. Rồi mới soạn .sql revoke db_owner/datareader/writer/ddladmin + GRANT EXECUTE ON SCHEMA::dbo cho `delta.erp`.
+- ✅ (09/12, 16 chỗ — xem đầu file) **Chuyển nốt 5 file inline SQL → SP** (để hạ quyền DB về EXEC-only): CountryRepository (SELECT Country), FeeCodeRepository (SELECT FeeCodes), Dgas3AdditionalFeeSyncService, Dgas3DispatchOrderSyncService, Dgas3FclSyncService. Rồi mới soạn .sql revoke db_owner/datareader/writer/ddladmin + GRANT EXECUTE ON SCHEMA::dbo cho `delta.erp`.
 - ⬜ **Xoay secret còn lại**: DB password, Api-Key, AWS, FCM; cập nhật Tokens:Key ở `PublishNet9/appsettings.json`; restart cả 2 API; chặn IP 180.178.51.186.
 - ⬜ **Đợt 1 còn lại**: FallbackPolicy + khóa ~19 controller mở (danh sách trong plan doc).
 - ❓ Đợt 2–3 (token 2 lớp + security stamp RAM, [IpAllowlist], trigger chặn ghi đè hàng loạt Users, lockout theo username, ép đổi mật khẩu lần đầu, 2FA Admin/IT, cảnh báo realtime) — chờ anh duyệt thứ tự.

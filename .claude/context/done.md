@@ -1,5 +1,12 @@
 # Completed Features
 
+## Phiên 2026-12-09 — BE chỉ gọi SP (bỏ SQL inline) + dGas3 complete mã trong body + giấy vận tải FCL cũ — NewAPI COMMIT `701c29b` + `127125f` (chờ chạy SQL + publish)
+- **Quy tắc mới (anh chốt):** BE chỉ gọi SP, không SQL inline — login DB sẽ chỉ còn EXECUTE. Đã chuyển **16 chỗ** → 16 SP mới trong `NewAPI/migrations/Migration_BE_InlineSqlToSP_20261209.sql` (chỉ CREATE SP đọc, chép nguyên câu SQL cũ, giữ tên tham số; cuối file verify 16 dòng): 10 SP bọc `fn_*` (ContBets, EmployeeDebitClosing, Supplier_CheckTaxCode, DispatchOrder CheckWorkflowsId/CheckLockedJob, TimeKeeping, ApproverPermissionCustomers_ExistsActive, Shipment CheckApproved/LockedDebitNote, FuelClosing), `SP_Country_GetAll`, `SP_FeeCodes_GetById`, 3 `SP_*_GetForDgas3` (DO/FCL/AF), `SP_DispatchOrderFCL_GetDriverAcceptTime`.
+- **Supplier:** code cũ gọi `fn_Check_Supplier` KHÔNG tồn tại (API `supplier/CheckTaxCode` luôn lỗi, FE không dùng) → SP gọi `fn_Supplier_CheckTaxCode` (kiểm Tel).
+- **Giấy vận tải FCL cũ có khung xác nhận lái xe:** `SP_DispatchOrderFCL_GetDriverAcceptTime` = MAX giờ nhận lệnh từ StatusLog (ActionType 1, IsReject 0) ∪ `DispatchOrderFCLHistory` (IsLegacy=1, Step N'Lái xe nhận lệnh'), cùng điều kiện V_Users.EmployeeId = DriverId, không xe ngoài. Log cũ khớp lái xe 1.887/1.891.
+- **dGas3 complete (Innvie đổi 09/12):** `POST .../delta-erp/transport-orders/complete`, body `{transportOrderCode, completedAtUtc}` — mã lệnh không còn trên URL → hết lỗi `%2F`.
+- DraftAPI/GpsAPI không có SQL inline; VisBot (dựng thử) còn ~17 câu. Verify: `dotnet build` 0 lỗi.
+
 ## Phiên 2026-12-08 (2) — dGas3: soi lỗi complete + gửi nguyên RefNo; Phiếu bổ sung chi phí bỏ dầu — NewAPI + FE COMMIT (BE cần publish, FE cần ng build)
 - **Kiểm DB (chỉ đọc):** server đang gửi Innvie **dev** (key dev). Từ 06/12 start OK (247 `created`), complete **0 thành công**: 812 dòng 404 `TransportOrderNotFound` "The Transport Order has not been started in Dispatch". 29 dòng start lỗi "driver or vehicle could not be resolved" (5 xe/NV mới NV01217–NV01228; biển `29C- 361.29` thừa dấu cách trong danh mục xe mình).
 - **Nguyên nhân complete (đã tái hiện trên dev, mã test `TEST-DELTA-20261208/01`, NV046/29C-522.94):** mã lệnh có `/`; complete đặt mã trên URL nên `Uri.EscapeDataString` → `%2F` (đúng tài liệu v1.3 "URL-encode") nhưng Innvie KHÔNG giải mã → không tìm thấy. `%2f`, `%252F`, `/` trần đều hỏng. Mã không có `/` (test 05/12) thì chạy. → **Innvie phải sửa**. Dòng lỗi SentStatus=3 không tự gửi lại; nút Gửi lại F047 vẫn đi API cũ.
