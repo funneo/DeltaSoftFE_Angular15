@@ -1,31 +1,31 @@
 # Pending / In-Progress Work
 
 ## ▶ 2026-12-09 — BE chỉ gọi SP + dGas3 complete mã trong body — ✅ COMMIT NewAPI `701c29b` `127125f` `0d9b102` + FE `d73a2d8`; chi tiết done.md
-1. ⚠ ⬜ Chạy **bản mới nhất** `Migration_BE_InlineSqlToSP_20261209.sql` (15 SP, có IsClosed) + `Migration_FuelDgas3_GetForResend_20261209.sql` (login delta.erp) **TRƯỚC** → tắt API → publish BE (gồm cả bản 08/12) + `ng build` FE. **Làm vào buổi TỐI trước 12/12** (ban ngày không được tắt hệ thống).
+1. ✅ (10/12 anh xác nhận đã chạy + publish BE/FE) Chạy **bản mới nhất** `Migration_BE_InlineSqlToSP_20261209.sql` (15 SP, có IsClosed) + `Migration_FuelDgas3_GetForResend_20261209.sql` (login delta.erp) **TRƯỚC** → tắt API → publish BE (gồm cả bản 08/12) + `ng build` FE. **Làm vào buổi TỐI trước 12/12** (ban ngày không được tắt hệ thống).
 2. ⬜ Cùng lúc deploy tối đó, server `appsettings.json` thêm 3 khóa: `"Dgas3GoliveLocal": "2026-12-12 13:00"`, `"Dgas3ProdBaseUrl": "https://api-delta.innvie.vn"`, `"Dgas3ProdApiKey": "<key prod>"`. Giữ nguyên `Dgas3BaseUrl`/`Dgas3ApiKey` = DEV. **Đúng 13:00 12/12 BE tự chuyển sang PROD, không sửa config, không restart.** Kiểm tra ở F047: dòng "Đang gửi: PROD".
 3. ⬜ Test: chốt 1 lệnh có `/` trong RefNo → `completed`; in giấy vận tải FCL cũ có khung xác nhận; màn F047 (menu Theo dõi tích hợp dGas3) lọc + Gửi lại (sau golive).
 3b. ✅ (09/12) Gửi lại dòng lỗi start/complete + màn F047 — anh chốt chỉ dòng lỗi sau golive, dữ liệu trước bỏ hết. Xóa hẳn API cũ transport-order-completions.
-3d. ⬜ (10/12) Chạy `NewAPI/migrations/Fix_FCL_GiayVanTai_NhanBaoGiaHopDong_20261210.sql` — giấy vận tải in nhãn chung "Báo giá/Hợp đồng:" (giá trị vẫn ưu tiên HĐ, không có thì báo giá). Chỉ sửa mẫu PrintForm Type 6, không cần deploy.
-3e. ⬜ (10/12) Chạy `NewAPI/migrations/Fix_FuelDgas3Outbound_Search_CteBase_20261210.sql` — F047 báo 500 "Invalid object name 'Base'": SP Search (15/09) dùng CTE cho 2 câu lệnh → chưa từng chạy được (cả endpoint Innvie `Garages/transport-order-completions/search`). ALTER sang #Base, không cần deploy.
+3d. ✅ (đã chạy) (10/12) Chạy `NewAPI/migrations/Fix_FCL_GiayVanTai_NhanBaoGiaHopDong_20261210.sql` — giấy vận tải in nhãn chung "Báo giá/Hợp đồng:" (giá trị vẫn ưu tiên HĐ, không có thì báo giá). Chỉ sửa mẫu PrintForm Type 6, không cần deploy.
+3e. ✅ (đã chạy) (10/12) Chạy `NewAPI/migrations/Fix_FuelDgas3Outbound_Search_CteBase_20261210.sql` — F047 báo 500 "Invalid object name 'Base'": SP Search (15/09) dùng CTE cho 2 câu lệnh → chưa từng chạy được (cả endpoint Innvie `Garages/transport-order-completions/search`). ALTER sang #Base, không cần deploy.
 3c. ❓ Endpoint nhận vào `Garages/transport-order-completions/search` (Innvie tra cứu mình) — giữ hay xóa.
-4. ⬜ Hạ quyền `delta.erp` về EXECUTE-only (GRANT EXECUTE ON SCHEMA::dbo thì 15 SP mới tự có quyền). VisBot còn ~17 SQL inline — chuyển khi làm tiếp.
+4. ⏸ (để sau) ⬜ Hạ quyền `delta.erp` về EXECUTE-only (GRANT EXECUTE ON SCHEMA::dbo thì 15 SP mới tự có quyền). VisBot còn ~17 SQL inline — chuyển khi làm tiếp.
 
 ## ▶ 2026-12-08 (2) — dGas3 gửi nguyên RefNo + Phiếu bổ sung chi phí bỏ dầu — ✅ COMMIT NewAPI + FE; chi tiết done.md
-1. ⬜ Tắt API → publish BE; `ng build` FE → deploy.
+1. ✅ (đã publish) Tắt API → publish BE; `ng build` FE → deploy.
 2. ✅ (09/12 Innvie đổi complete sang mã trong body, BE đã sửa) Báo Innvie: complete không giải mã `%2F` trong mã lệnh (ví dụ `TEST-DELTA-20261208/01` trên dev: start 200 created, complete 404 TransportOrderNotFound). Bỏ qua chuyến test treo inProgress.
 3. ⬜ Báo Innvie khai báo 5 xe/lái xe (NV01217/1218/1219/1223/1228); sửa biển `29C- 361.29` trong danh mục xe.
 4. ⬜ Sau khi Innvie sửa: làm cách gửi lại theo luồng start/complete cho 812 dòng lỗi complete + ~1.700 dòng 401 (28/11–05/12) — BE-only.
 5. ❓ Có chặn thêm CP02126 (949, Chi phí dầu DO) ở phiếu bổ sung chi phí không.
 
 ## ▶ 2026-12-08 — Giấy vận tải: xác nhận lái xe + logo giữa + báo giá — ✅ SQL ĐÃ CHẠY, ✅ COMMIT NewAPI; chi tiết done.md
-1. ⚠ ⬜ **Publish BE NGAY** (tắt API → publish): mẫu DB đã có `{XacNhanLaiXe}`/`{NgayKyVanTai}`/`{NhanHopDong}` — BE cũ in ra nguyên chữ.
+1. ✅ (đã publish) **Publish BE NGAY** (tắt API → publish): mẫu DB đã có `{XacNhanLaiXe}`/`{NgayKyVanTai}`/`{NhanHopDong}` — BE cũ in ra nguyên chữ.
 2. ⬜ Test: lệnh v2 lái xe đã nhận → có khung; chưa nhận → trống; lệnh cũ → trống nhưng có ngày; lô hàng chỉ có báo giá → "Báo giá số"; mục 6 viết hoa; PDF App.
 3. ⬜ Chốt dầu: lưu lại phiếu xe 15H-056.29 kỳ 01–30/11 (lỗi truncate đã fix bằng SQL).
 
 ## ▶ 2026-12-07 — HR CCCD/GPLX + Giấy vận tải kiêm BBGH — ✅ COMMIT NewAPI + FE, ✅ SQL ĐÃ CHẠY, chi tiết done.md
 1. ✅ SQL HR + BBGH đã chạy (tối 07/12 thấy SP_DispatchOrderFCL_GetForPrint + PrintForm Type 6 trên DB). Dấu treo giờ in MỌI trạng thái lệnh; localhost đã test thấy phiếu (cần restart API để nhận fix dấu).
 2. ⬜ Server API: chép `VT.png` vào thư mục dấu + thêm `"FclPrint": { "SealFolder": "...", "ChromePath": "" }` vào appsettings.json; kiểm tra có Chrome/Edge (khác đường dẫn mặc định thì điền ChromePath).
-3. ⬜ Tắt API → publish BE (thêm PuppeteerSharp + `Templates/Print`); `ng build` FE → deploy.
+3. ✅ (đã publish) Tắt API → publish BE (thêm PuppeteerSharp + `Templates/Print`); `ng build` FE → deploy.
 4. ⬜ Test: F045 nhập CCCD/GPLX 1 lái xe VT → mở lệnh VT → nút in công việc → so với docx; gọi `PrintTransportPaperPdf` cho App. Gửi `docs/MOBILE_FCL_GIAY_VAN_TAI_PDF.md` cho đội App.
 5. ⬜ Nhập GPLX hàng loạt từ Excel — chờ anh gửi file. ⬜ Dấu các chi nhánh khác (thêm `{BranchCode}.png`). ❓ Pháp chế: dấu in từ ảnh + dòng "Căn cứ TT63/2014".
 ## ▶ 2026-12-06 (2) — Innvie: khóa API tài khoản xưởng — ✅ NewAPI COMMIT, ✅ ĐÃ PUBLISH 07/12, chi tiết done.md
