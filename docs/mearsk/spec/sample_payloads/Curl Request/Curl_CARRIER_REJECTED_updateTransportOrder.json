@@ -1,0 +1,22 @@
+curl --request POST \
+  --url https://api-stage.maersk.com/lsc/transport-document/v1/updateTransportOrder \
+  --header 'Authorization: Bearer eyJ0eXAiOiJKV1QiLCJraWQiOiI4anlKRk93VFlWaFhYRDJIMS8wUEEwNGZLWUk9IiwiYWxnIjoiUlMyNTYifQ.eyJzdWIiOiJBOGFBZFJaZGVNenV6VjMwUEVKUWpqaDJ5QVVtY0xsdiIsImN0cyI6Ik9BVVRIMl9TVEFURUxFU1NfR1JBTlQiLCJhdWRpdFRyYWNraW5nSWQiOiI0YmQ3MjdmOS1kMzc5LTQxNTgtYWYwMC03ZjdjMmQyMjY3ZmQtNTczMjQ0Iiwic3VibmFtZSI6IkE4YUFkUlpkZU16dXpWMzBQRUpRampoMnlBVW1jTGx2IiwiaXNzIjoiaHR0cHM6Ly9pYW0tc3RhZ2UubWFlcnNrLmNvbS9hY20vb2F1dGgyL21hdSIsInRva2VuTmFtZSI6ImFjY2Vzc190b2tlbiIsInRva2VuX3R5cGUiOiJCZWFyZXIiLCJhdXRoR3JhbnRJZCI6IjNiQUlic3lxckNhQ25FWGNsRmgzQjloWUpSdyIsImF1ZCI6IkE4YUFkUlpkZU16dXpWMzBQRUpRampoMnlBVW1jTGx2IiwibmJmIjoxNzc2MTcwNzQ5LCJncmFudF90eXBlIjoiY2xpZW50X2NyZWRlbnRpYWxzIiwic2NvcGUiOlsiTGFuZHNpZGUtY2hhc2lzLnJlYWQiXSwiYXV0aF90aW1lIjoxNzc2MTcwNzQ5LCJyZWFsbSI6Ii9tYXUiLCJleHAiOjE3NzYxNzc5NDksImlhdCI6MTc3NjE3MDc0OSwiZXhwaXJlc19pbiI6NzIwMCwianRpIjoiOGlpTVdFclNDZ2owelp2ZGRHMzZRRmh1V0ZJIn0.FJXruGI9pNK_8Dtwa8Iyh3R8hDCCwzjP7dl6F0yy-dOu8m1NtzDj-yoDBJ8BmRfUdU0oWJYZqYsbyMgYOesHWQHE7utzm7cYTW41cNqDlQPNgi1kXMNOkK3vJOHDxs1R5M3RNb9_V26-EF9x_v1lqb5Ps6RWXW-4wXd_PYCePl6Mh_BtBsJctQTI-a0gXbQyw2GLDuvS3U_A8HoQnuogAvYY2FrlFCQIklSfSsnmCSpM7t3woXZ_otOodRxrHns1Yc2htCTQBnAtOr71jq9bwNPDxoSMBULmxppqjj_WoTGjZlIREyarRb54u-jiU-fbFvRPtM0bHzgPfyxsJ123-Q' \
+  --header 'Consumer-Key: A8aAdRZdeMzuzV30PEJQjjh2yAUmcvvv' \
+  --header 'content-type: multipart/form-data' \
+  --form 'data={
+	"uniqueIdentifier": "a51d7189-8f98-49dd-bb78-d63336148455",
+	"parties": [
+		{
+			"partyFunction": "Carrier",
+			"partyCode": "SMDS code of the carrier"
+		}
+	],
+	"carrierBooking": {
+		"carrierBookingNumber": "67000505114",
+		"carrierBookingStatus": "CARRIER_REJECTED",
+		"carrierBookingRejectionReason": {
+			"reasonCode": "02",
+			"rejectionReasonAdditionalText": "Rejected due to missing capacity"
+		}
+	}
+}'

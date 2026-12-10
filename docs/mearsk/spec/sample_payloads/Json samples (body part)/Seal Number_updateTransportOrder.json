@@ -1,0 +1,24 @@
+{
+    "uniqueIdentifier": "4aaac66b-306b-4c03-9335-cc6387c432ev",
+    "parties": [
+        {
+            "partyFunction": "Carrier",
+            "partyCode": "SMDS code of the carrier"
+        }
+    ],
+    "carrierBooking": {
+        "carrierBookingNumber": "67000510000"
+    },
+    "transportOrder": {
+        "cargoStuffing": [
+            {
+                "seals": [
+                    {
+                        "sealType": "CARRIER_SEAL",
+                        "sealNumber": "MD372111"
+                    }
+                ]
+            }
+        ]
+    }
+}

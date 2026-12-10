@@ -1,0 +1,53 @@
+{
+    "uniqueIdentifier": "880a328e-756b-4add-8f8c-246a15822d2k",
+    "parties": [
+        {
+            "partyFunction": "Carrier",
+            "partyCode": "1002806"
+        }
+    ],
+    "carrierBooking": {
+        "carrierBookingNumber": "67000510000"
+		},
+    "document": {
+        "documentName": "Test2"
+    },
+    "transportOrder": {
+        "transportPlan": {
+            "transportLeg": [
+                {
+                    "event": {
+                        "timestamp": "2026-04-14T13:13:13Z",
+                        "eventStatus": "PROOF_OF_DELIVERY",
+                        "eventType": [
+                            {
+                                "eventTypeName": "WORKORDER_NUMBER",
+                                "eventTypeCode": "67000510000"
+                            },
+                            {
+                                "eventTypeName": "USER_ID",
+                                "eventTypeCode": "Peter"
+                            },
+                            {
+                                "eventTypeName": "LOC_GUID",
+                                "eventTypeCode": "000D3ABBDE6F1FD18DE315617828F8C9"
+                            },
+                            {
+                                "eventTypeName": "DELAY_REASON_DESC",
+                                "eventTypeCode": "comments"
+                            }
+                        ],
+                        "locations": [
+                            {
+                                "location": "10000016354"
+                            },
+                            {
+                                "location": "000D3ABBDE6F1FD18DE315617828F8C9"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}

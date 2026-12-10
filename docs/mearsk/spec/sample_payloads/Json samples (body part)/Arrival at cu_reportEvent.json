@@ -1,0 +1,46 @@
+{
+    "uniqueIdentifier": "ff7bbe64-6ff1-46fb-a082-3f6f3d4e7155",
+    "parties": [
+        {
+            "partyFunction": "Carrier",
+            "partyCode": "SMDS code of the carrier"
+        }
+    ],
+    "carrierBooking": {
+        "carrierBookingNumber": "67000510000"
+    },
+    "transportOrder": {
+        "transportPlan": {
+            "transportLeg": [
+                {
+                    "event": {
+                        "timestamp": "2026-04-14T07:10:00Z",
+                        "eventStatus": "ARRIVAL",
+                        "eventType": [
+                            {
+                                "eventTypeName": "WORKORDER_NUMBER",
+                                "eventTypeCode": "67000510000"
+                            },
+                            {
+                                "eventTypeName": "USER_ID",
+                                "eventTypeCode": "Peter"
+                            },
+                            {
+                                "eventTypeName": "LOC_GUID",
+                                "eventTypeCode": "000D3ABBDE6F1FD18DE315617828F8C9"
+                            }
+                        ],
+                        "locations": [
+                            {
+                                "location": "10000016354"
+                            },
+                            {
+                                "location": "000D3ABBDE6F1FD18DE315617828F8C9"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}

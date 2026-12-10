@@ -1,0 +1,51 @@
+curl --request POST \
+  --url https://api-stage.maersk.com/lsc/transport-document/v1/reportEvent \
+  --header 'Authorization: Bearer eyJ0eXAiOiJKV1QiLCJraWQiOiI4anlKRk93VFlWaFhYRDJIMS8wUEEwNGZLWUk9IiwiYWxnIjoiUlMyNTYifQ.eyJzdWIiOiJBOGFBZFJaZGVNenV6VjMwUEVKUWpqaDJ5QVVtY0xsdiIsImN0cyI6Ik9BVVRIMl9TVEFURUxFU1NfR1JBTlQiLCJhdWRpdFRyYWNraW5nSWQiOiI0YmQ3MjdmOS1kMzc5LTQxNTgtYWYwMC03ZjdjMmQyMjY3ZmQtMzkyNjc1Iiwic3VibmFtZSI6IkE4YUFkUlpkZU16dXpWMzBQRUpRampoMnlBVW1jTGx2IiwiaXNzIjoiaHR0cHM6Ly9pYW0tc3RhZ2UubWFlcnNrLmNvbS9hY20vb2F1dGgyL21hdSIsInRva2VuTmFtZSI6ImFjY2Vzc190b2tlbiIsInRva2VuX3R5cGUiOiJCZWFyZXIiLCJhdXRoR3JhbnRJZCI6IjRZUmZRTGR1TlNHUFNnZnh4S05ialFPNTRaQSIsImF1ZCI6IkE4YUFkUlpkZU16dXpWMzBQRUpRampoMnlBVW1jTGx2IiwibmJmIjoxNzc2MTYzMjM2LCJncmFudF90eXBlIjoiY2xpZW50X2NyZWRlbnRpYWxzIiwic2NvcGUiOlsiTGFuZHNpZGUtY2hhc2lzLnJlYWQiXSwiYXV0aF90aW1lIjoxNzc2MTYzMjM2LCJyZWFsbSI6Ii9tYXUiLCJleHAiOjE3NzYxNzA0MzYsImlhdCI6MTc3NjE2MzIzNiwiZXhwaXJlc19pbiI6NzIwMCwianRpIjoiV29PbmF5RWtObElTeExGMnljcDhBdzEzZHRBIn0.louKDjUqyI7bEDRElN-9l5_z0EkD7mSPTucXZDu2vIKG1-Idg3BpbCwhReZqU_0s1lNDVrvYQKpT93F1Bb6zZVVbDxlNkUy7WCkU-RrHGYVxVhf5wyYiJOe0XtBzqHeIfvaHXQb3XcPIodffIYzFeJheWU6rL_L-iTBXLMPi7aLCUl8xAN2tQFlLvHccMgYj_ko028h8J1jWnG4o_tKvwHTdNnMhkLlDxMfz9jeUFTfndcGR1-UdBZP2JwJtmmgveM2bieQzHDQuVm-XkxzrqeafX-pPYCLoWxN1GOqrar-bg9VpQQoKmPcPNCYNoCA_zWoQ6W3JXHVKuq5G64j123' \
+  --header 'Consumer-Key: A8aAdRZdeMzuzV30PEJQjjh2yAUmcvvv' \
+  --header 'content-type: multipart/form-data' \
+  --form 'data={
+    "uniqueIdentifier": "ff7bbe64-6ff1-46fb-a082-3f6f3d4e7145",
+    "parties": [
+        {
+            "partyFunction": "Carrier",
+            "partyCode": "SMDS code of the carrier"
+        }
+    ],
+    "carrierBooking": {
+        "carrierBookingNumber": "67000510000"
+    },
+    "transportOrder": {
+        "transportPlan": {
+            "transportLeg": [
+                {
+                    "event": {
+                        "timestamp": "2026-04-14T07:50:00Z",
+                        "eventStatus": "DEPARTURE",
+                        "eventType": [
+                            {
+                                "eventTypeName": "WORKORDER_NUMBER",
+                                "eventTypeCode": "67000510000"
+                            },
+                            {
+                                "eventTypeName": "USER_ID",
+                                "eventTypeCode": "Peter"
+                            },
+                            {
+                                "eventTypeName": "LOC_GUID",
+                                "eventTypeCode": "000D3ABBDE6F1FD18DE315363AF538C9"
+                            }
+                        ],
+                        "locations": [
+                            {
+                                "location": "10000016354"
+                            },
+                            {
+                                "location": "000D3ABBDE6F1FD18DE315363AF538C9"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}'

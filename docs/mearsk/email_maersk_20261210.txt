@@ -1,0 +1,43 @@
+Subject: RE: /DELTA/ GPS visibility: VN for Ikea
+
+Hi Ms. Anh, Vinay,
+
+Thank you for the guidance. Please find Delta's feedback below.
+
+1. API access - pending approval
+
+We registered on the Maersk Developer Portal and created the integration "Delta MSK API" on 7 Dec 2026. The key is active, but both API products (Supplier Order Update and Supplier Order Dispatch Acknowledgement) are still pending.
+
+We tried to request an access token on the pre-production environment and received the error below:
+HTTP 401 - ERR_GW_001 - "API Key Validation Failed, please check the API key" - "Invalid or expired Key"
+
+Could you please help approve access for our key, so we can start testing?
+
+2. Can Delta share GPS before receiving order information via API?
+
+Yes. Delta does not depend on the Dispatch Webhook to start sending data:
+- The FRO / order number reaches Delta through our CS team. We link each FRO to one transport order in our system.
+- Once a truck is assigned, we call /v1/updateTransportOrder to accept the order (CARRIER_ACCEPTED) and send the truck and trailer license plates (and driver details when available). This replaces the manual input on Supplier Connect.
+- When the trip starts, we push GPS positions through /v1/reportEvent (GPS_UPDATE) every 10 minutes, referencing the order, until the trip is completed.
+- Delta will not send arrival/departure milestones at the customer site, as we understand Maersk derives these from the GPS data. Please let us know if this is not correct.
+- We only share GPS for trucks while they are running a linked Maersk order. GPS is not shared by license plate outside of an order.
+
+3. Proposed testing approach
+
+- Maersk provides test booking / work order numbers on pre-production.
+- Delta sends the truck assignment (updateTransportOrder) and GPS (reportEvent) for those orders.
+- Maersk confirms the data is received and matched correctly, then we agree on go-live in production.
+
+4. Our questions
+
+1) Could you please share Delta's SMDS vendor code (to be used as partyCode) and the OAuth scope provisioned for our Consumer Key?
+2) Could you please provide test booking / work order numbers on the pre-production environment so we can start testing?
+3) Is the FRO number the same as carrierBookingNumber, or should it be sent in references.reference? Which number should we use to match the order?
+4) When should Delta start sending GPS (at gate-out from the depot, or X hours before the pickup time)? Is the 10-minute interval mandatory?
+5) Is the requirement to send the license plate at least 2 hours before the trip still applicable? If the truck is changed during the trip, is it enough to send updateTransportOrder again?
+6) For twinning (two containers on one truck), should we send the GPS separately for each FRO?
+
+We look forward to the technical call with your team.
+
+Best regards,
+Thuong

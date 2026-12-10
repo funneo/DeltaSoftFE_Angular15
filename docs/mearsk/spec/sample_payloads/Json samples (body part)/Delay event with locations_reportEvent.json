@@ -1,0 +1,67 @@
+{
+    "uniqueIdentifier": "4FB3936C-8C90-444F-99BE-B8EDCBBAD43v",
+    "parties": [
+        {
+            "partyFunction": "Carrier",
+            "partyCode": "SMDS code of the carrier"
+        }
+    ],
+    "carrierBooking": {
+        "carrierBookingNumber": "67000510000"
+    },
+    "transportOrder": {
+        "transportPlan": {
+            "transportLeg": [
+                {
+                    "event": {
+                        "timestamp": "2026-04-14T07:15:00Z",
+                        "eventStatus": "DELAY",
+                        "eventType": [
+                            {
+                                "eventTypeName": "WORKORDER_NUMBER",
+                                "eventTypeCode": "67000510000"
+                            },
+                            {
+                                "eventTypeName": "USER_ID",
+                                "eventTypeCode": "VZU"
+                            },
+                            {
+                                "eventTypeName": "DELAY_REASON_CODE",
+                                "eventTypeCode": "TF_DELAY_TRAFF"
+                            },
+                            {
+                                "eventTypeName": "ESTIM_DELAY_DATE_LOCAL",
+                                "eventTypeCode": "20260414"
+                            },
+                            {
+                                "eventTypeName": "ESTIM_DELAY_TIME_LOCAL",
+                                "eventTypeCode": "063000"
+                            },
+                            {
+                                "eventTypeName": "DELAY_EVENT",
+                                "eventTypeCode": "ARRIV_DEST"
+                            },
+                            {
+                                "eventTypeName": "REF_EVENT_LOC",
+                                "eventTypeCode": "10000016354"
+                            },
+                            {
+                                "eventTypeName": "LOC_GUID",
+                                "eventTypeCode": "000D3ABBDE6F1FD18DE315617828F8C9"
+                            },
+                            {
+                                "eventTypeName": "ESTIM_DELAY_TZONE",
+                                "eventTypeCode": "UTC+2"
+                            }
+                        ],
+                        "locations": [
+                            {
+                                "location": "000D3ABBDE6F1FD18DE315617828F8C9"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}

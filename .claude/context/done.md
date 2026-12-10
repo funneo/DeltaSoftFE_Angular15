@@ -1,5 +1,14 @@
 # Completed Features
 
+## Phiên 2026-12-10 (2) — Maersk: đăng ký portal + đủ tài liệu Update API + thử token — CHƯA CODE
+- Maersk nhờ đăng ký Developer Portal (chỉ 2 API Ack + Update, KHÔNG webhook — vẫn khớp hướng Excel FRO). Thương tạo integration "Delta MSK API" 7/12: key Active, 2 API Pending.
+- Từ trang portal anh lưu (`docs/mearsk/`) tải được file công khai vào `docs/mearsk/spec/`: `update_spec.yaml` (OpenAPI v2.0.0), `auth_guide.pdf`, `sample_payloads/`.
+  - Token: POST `https://api-stage.maersk.com/customer-identity/oauth/v2/access_token` (prod `api.maersk.com`), x-www-form-urlencoded, client_credentials, client_id = API key, client_secret, scope `ec.{vendorCode}.pr.Landside-Chasis.read|write`; token sống 2 giờ. Gọi API: `Authorization: Bearer` + `Consumer-Key`, multipart trường `data` = JSON, thành công 202.
+  - Payload tối thiểu: `uniqueIdentifier` (UUID 32–36), `parties[{partyFunction:"Carrier", partyCode: mã SMDS Delta}]` (bắt buộc), `carrierBooking.carrierBookingNumber`. Accept = `CARRIER_ACCEPTED`; biển số ở `transportOrder.transportPlan.carriage.truck/trailer`; GPS = `reportEvent` `eventStatus GPS_UPDATE` + `position` (mẫu GPS không có mã chặng).
+- Anh chốt: Delta KHÔNG gửi mốc đến/rời kho KH (Maersk tự suy từ GPS).
+- Thử token preprod 10/12 → `401 ERR_GW_001 "API Key Validation Failed" / "Invalid or expired Key"` (key khớp portal; bị chặn ở gateway vì 2 API chưa duyệt).
+- Soạn email trả lời Maersk `docs/mearsk/email_maersk_20261210.txt`. `docs/mearsk/maersk_cred.txt` (key+secret) thêm vào .gitignore.
+
 ## Phiên 2026-12-10 — F047 lỗi "Base" + lọc cột FE + nhãn "Báo giá/Hợp đồng:" giấy vận tải
 - **F047 500 "Invalid object name 'Base'":** SP `SP_FuelDgas3Outbound_Search` (15/09) dùng 1 CTE cho 2 câu lệnh (đếm + lấy trang) → chưa từng chạy được (cả endpoint Innvie `Garages/transport-order-completions/search`). Sửa: `NewAPI/migrations/Fix_FuelDgas3Outbound_Search_CteBase_20261210.sql` (ALTER, #Base; tham số/cột/lọc/sắp xếp giữ nguyên). Chờ anh chạy.
 - **F047 FE:** lấy hết theo khoảng ngày + từ khóa (MaxRows 100000), hàng lọc dưới tiêu đề cột lọc trên toàn bộ dữ liệu (Loại/Trạng thái chuyển xuống đầu cột), phân trang 50 dòng phía FE; footer "lọc / tổng". Sửa `listFilter?.length > 0` → `listFilter.length` (lỗi template). `ng build` dev + production sạch.

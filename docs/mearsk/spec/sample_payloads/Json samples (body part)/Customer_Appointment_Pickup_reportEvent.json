@@ -1,0 +1,51 @@
+{
+	"uniqueIdentifier": "F68BA296-C036-4108-A152-7C86CCB5B49k",
+	"parties": [
+		{
+			"partyFunction": "Carrier",
+			"partyCode": "SMDS code of the carrier"
+		}
+	],
+	"carrierBooking": {
+		"carrierBookingNumber": "67000510000"
+	},
+	"transportOrder": {
+		"transportPlan": {
+			"transportLeg": [
+				{
+					"event": {
+						"timestamp": "2026-04-13T07:15:15Z",
+						"eventStatus": "CUSTOMER_APPOINTMENT|PICKUP",
+						"eventType": [
+							{
+								"eventTypeName": "WORKORDER_NUMBER",
+								"eventTypeCode": "67000510000"
+							},
+							{
+								"eventTypeName": "USER_ID",
+								"eventTypeCode": "VZU"
+							},
+							{
+								"eventTypeName": "APPOINTMENT_TMSTMP",
+								"eventTypeCode": "2026-04-14T07:50:00Z"
+							},
+							{
+								"eventTypeName": "APPOINTMENT_STOP_ID",
+								"eventTypeCode": "000D3ABBDE6F1FD18DE315363AF538C9"
+							},
+							{
+								"eventTypeName": "LOC_GUID",
+								"eventTypeCode": "000D3ABBDE6F1FD18DE315363AF538C9"
+							}
+						],
+						"locations": [
+							{
+								"location": "10000016354"
+							}
+						]
+					}
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,54 @@
+{
+  "uniqueIdentifier": "8b1ca6ff-a82c-4ac8-a9b5-314f24482v13",
+  "parties": [
+        {
+            "partyFunction": "Carrier",
+            "partyCode": "SMDS code of the carrier"
+        }
+    ],
+  "carrierBooking": {
+    "carrierBookingNumber": "67000510000"
+  },
+  "transportOrder": {
+    "transportPlan": {
+      "transportLeg": [
+        {
+          "event": {
+            "timestamp": "2026-04-14T06:45:00Z",
+            "eventStatus": "GPS_UPDATE",
+            "eventType": [
+              {
+                "eventTypeName": "ZODT30_EQUIPMENT_ID",
+                "eventTypeCode": "TCNU7964600"
+              },
+              {
+                "eventTypeName": "ZODT30_WORKORDER_NUMBER",
+                "eventTypeCode": "67000510000"
+              },
+              {
+                "eventTypeName": "ZODT30_USER_ID",
+                "eventTypeCode": "VZU"
+              }
+            ],
+            "position": [
+              {
+                "latitude": "30.263596",
+                "longitude": "60.336049",
+                "altitude": "0"
+              }
+            ],
+            "locations": [
+              {
+                "location": ""
+              },
+              {
+                "location": ""
+              }
+            ]
+          },
+          "references": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+	"uniqueIdentifier": "a67f9487-9f74-4d1c-bb5a-ca781ab3d7cz",
+	"parties": [
+		{
+			"partyFunction": "Carrier",
+			"partyCode": "SMDS code of the carrier"
+		}
+	],
+	"carrierBooking": {
+		"carrierBookingNumber": "67000510000"
+	},
+	"document": {
+        "documentName": "Name of the document"
+    }
+}

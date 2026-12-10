@@ -1,0 +1,51 @@
+{
+	"uniqueIdentifier": "CE347CF6-692C-4693-9E03-0E741B2EB1v3",
+	"parties": [
+		{
+			"partyFunction": "Carrier",
+			"partyCode": "SMDS code of the carrier"
+		}
+	],
+	"carrierBooking": {
+		"carrierBookingNumber": "67000510000"
+	},
+	"transportOrder": {
+		"transportPlan": {
+			"transportLeg": [
+				{
+					"event": {
+						"timestamp": "2026-04-14T07:00:17Z",
+						"eventStatus": "CUSTOMER_APPOINTMENT|DROPOFF",
+						"eventType": [
+							{
+								"eventTypeName": "WORKORDER_NUMBER",
+								"eventTypeCode": "67000510000"
+							},
+							{
+								"eventTypeName": "USER_ID",
+								"eventTypeCode": "TEST"
+							},
+							{
+								"eventTypeName": "APPOINTMENT_TMSTMP",
+								"eventTypeCode": "2026-04-14T08:53:53Z"
+							},
+							{
+								"eventTypeName": "APPOINTMENT_STOP_ID",
+								"eventTypeCode": "000D3ABBDE6F1FD18DE315617828F8C9"
+							},
+							{
+								"eventTypeName": "LOC_GUID",
+								"eventTypeCode": "000D3ABBDE6F1FD18DE315617828F8C9"
+							}
+						],
+						"locations": [
+							{
+								"location": "10000016354"
+							}
+						]
+					}
+				}
+			]
+		}
+	}
+}

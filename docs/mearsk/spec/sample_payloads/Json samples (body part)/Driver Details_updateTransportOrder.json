@@ -1,0 +1,40 @@
+{
+  "uniqueIdentifier": "000d3abb-de6f-1fd0-a0fb-0ef6713838c8",
+  "createTimestamp": "2026-04-13T09:05:00Z",
+  "parties": [
+    {
+      "partyFunction": "CARRIER",
+      "partyCode": "SMDS code of the carrier"
+    }
+  ],
+  "carrierBooking": {
+    "carrierBookingNumber": "67000510000"
+  },
+  "transportOrder": {
+    "transportPlan": {
+      "carriage": {
+        "truck": {
+          "truckIdentifier": "TruckID (serial number of EV Truck for example)",
+          "truckLicensePlate": "45FTY6"
+        },
+        "trailer": {
+          "trailerIdentifier": "GLTN417558",
+          "trailerLicensePlate": "GH45RT"
+        }
+      },
+      "party": [
+        {
+          "partyFunction": "DRIVER1",
+          "partyName": "Juan Lopez Perez",
+          "licenseNumber": "Driving License ID",
+          "telecommunicationNumbers": [
+            {
+              "telecommunicationNumber": "567890342557",
+              "telecommunicationNumberType": "Telephone"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

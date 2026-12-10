@@ -1,0 +1,20 @@
+{
+    "uniqueIdentifier": "34D79C5C-1C08-4E71-A9CD-FA80EFD11213",
+    "parties": [
+        {
+            "partyFunction": "Carrier",
+            "partyCode": "SMDS code of the carrier"
+        }
+    ],
+    "carrierBooking": {
+        "carrierBookingNumber": "67000510000",
+        "carrierBookingStatus": "EQUIPMENT_ASSIGNED"
+    },
+    "transportOrder": {
+        "cargoStuffing": [
+            {
+                "containerNumber": "TCNU7964600"
+            }
+        ]
+    }
+}

@@ -1,0 +1,64 @@
+{
+  "uniqueIdentifier": "6ea9odaf-49b9-4188-a6be-42af769e602r",
+  "parties": [
+    {
+      "partyFunction": "Carrier",
+      "partyCode": "SMDS code of the carrier"
+    }
+  ],
+  "carrierBooking": {
+    "carrierBookingNumber": "67000505114"
+  },
+  "transportOrder": {
+    "transportPlan": {
+      "transportLeg": [
+        {
+          "event": {
+            "timestamp": "2026-04-14T11:25:12Z",
+            "eventStatus": "FUTILE_TRIP",
+            "eventType": [
+              {
+                "eventTypeName": "WORKORDER_NUMBER",
+                "eventTypeCode": "67000505114"
+              },
+              {
+                "eventTypeName": "USER_ID",
+                "eventTypeCode": "DP"
+              },
+              {
+                "eventTypeName": "REGISTRATION_NUMBER",
+                "eventTypeCode": "MRKU0176523"
+              },
+              {
+                "eventTypeName": "LOC_GUID",
+                "eventTypeCode": "000D3ABBDE6F1FD18DE31287F9B678C9"
+              },
+              {
+                "eventTypeName": "VENDOR_CODE",
+                "eventTypeCode": "SMDS code of the carrier"
+              },
+              {
+                "eventTypeName": "EQUIPMENT_ID",
+                "eventTypeCode": "MRKU0176523"
+              },
+              {
+                "eventTypeName": "FUTILE_TRIP_REMARK",
+                "eventTypeCode": "Manual Testing 1"
+              },
+              {
+                "eventTypeName": "FUTILE_TRIP_REASON_CODE",
+                "eventTypeCode": "LATE_CANCEL"
+              }
+            ],
+            "position": [],
+            "locations": [
+              {
+                "location": "000D3ABBDE6F1FD18DE31287F9B678C9"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

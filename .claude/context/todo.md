@@ -42,13 +42,19 @@
 4. ✅ Deploy BE cho fix xưởng (`RequestNewEmployeeController` đọc `InnvieUrlPath`) — đã lên cùng đợt publish 07/12. Khi Innvie có host prod cho xưởng: chỉ đổi `InnvieUrlPath` trên server.
 5. ✅ Giấy vận tải: đã làm theo mẫu BBGH mới — xem mục 2026-12-07 (file 03/12 KHÔNG chạy).
 
+## ▶ 2026-12-10 — Maersk: đã đăng ký portal, có đủ tài liệu Update API, chờ Maersk duyệt — CHƯA CODE; chi tiết done.md
+- ✅ Thương đã tạo integration "Delta MSK API" (7/12): key Active, 2 API (Update + Ack) còn **Pending**. Gọi thử token preprod 10/12 → `401 ERR_GW_001 Invalid or expired Key` (key đúng, chưa được cấp quyền).
+- ✅ Tài liệu đủ ở `docs/mearsk/spec/` (OpenAPI yaml, Authorisation Guide, payload mẫu). Anh chốt: KHÔNG gửi mốc đến/rời kho (Maersk tự suy từ GPS) ⇒ chỉ gửi CARRIER_ACCEPTED + biển số + GPS_UPDATE.
+- ⬜ Thương gửi email `docs/mearsk/email_maersk_20261210.txt` (nhắc duyệt + trả lời GPS trước order + cách test + 6 câu hỏi: mã SMDS/scope, booking thử, FRO = carrierBookingNumber?, lúc bắt đầu GPS, hạn biển số 2 giờ/đổi xe, twinning).
+- ⬜ Portal hết Pending → chạy lại `docs/mearsk/maersk_token_test.ps1` (đọc `docs/mearsk/maersk_cred.txt` — file đã gitignore) → test updateTransportOrder + reportEvent với booking thử.
+
 ## ▶ 2026-11-30 — Tích hợp Maersk (IKEA GPS visibility) — ✅ ANH CHỐT OPTION 1 + 4 điểm, CHƯA SQL/CODE — chi tiết done.md + memory `project_maersk_supplier_api_integration`
 Đã chốt 30/11: (1) 1 lệnh FCL v2 = 1 FRO; (2) trường lái xe KHÔNG bắt buộc (giống Maersk); (3) job đặt trong **NewAPI** (Services/Maersk/), KHÔNG phải GpsAPI + FE có **màn "Quản lý FRO Maersk" riêng**; (4) KHÔNG đăng ký portal/webhook — Maersk xuất **Excel danh sách FRO**, Delta upload vào ERP.
 Luồng job (quét 1–2 phút): (A) FRO đã gán lệnh + lệnh có xe ⇒ `/v1/updateTransportOrder` gửi Accept + biển đầu kéo/mooc (+ lái xe nếu có); (B) đổi xe ⇒ gửi lại; (C) lệnh status 2 ⇒ `/v1/reportEvent` GPS mỗi 10 phút, dừng khi status ≥3. Mốc đến/rời kho Maersk tự suy ra từ GPS. Có outbox/log + retry + trạng thái hiện trên màn FRO. Chưa có key trong appsettings ⇒ job tự bỏ qua.
 - ⬜ **Chờ anh gửi file Excel FRO mẫu** (Maersk xuất) — BLOCKER để thiết kế bảng FRO + màn upload.
-- ⬜ Chờ anh gửi **Consumer Key + thông tin OAuth** (sau khi thống nhất với Maersk) — không chặn thiết kế/code, chỉ chặn test preprod.
+- ✅ (10/12) Đã có API key + Secret (Thương đăng ký portal) — còn chờ Maersk duyệt 2 API.
 - ⬜ Sau khi có Excel: trình thiết kế SQL (bảng FRO upload theo số FRO, chống trùng khi upload lại + gán 1-1 lệnh FCL v2; bảng outbox/log gửi; SP `SP_<Bang>_<Action>`) → anh duyệt → code NewAPI job + Services/Maersk + FE màn Quản lý FRO (upload, gán lệnh qua picker, trạng thái đồng bộ).
-- ⬜ Họp Maersk (Thương hẹn): mã chặng (leg) gắn vào GPS lấy ở đâu, hạn gửi biển số qua API có còn là trước 2 giờ không, lịch test preprod, enum `eventTrigger/eventStatus/locationFunction` (bản HTML thiếu phần Models).
+- ⬜ Họp kỹ thuật lần 2 với Maersk (sớm nhất tuần sau 10/12) — câu hỏi đã gom vào email 10/12; enum đã có trong spec, không còn hỏi.
 - ⏭ Giai đoạn 2 (nếu cần): webhook `POST /booking` + health endpoint + Ack để tự nhận FRO thay cho Excel — cần Cloudflare/WAF trước.
 
 ## ▶ 2026-11-30 (2) — dGas3: TẠM BỎ khóa API cũ — ✅ NewAPI COMMIT, chi tiết done.md

@@ -1,0 +1,17 @@
+{
+	"uniqueIdentifier": "a51d7189-8f98-49dd-bb78-d63336148455",
+	"parties": [
+		{
+			"partyFunction": "Carrier",
+			"partyCode": "SMDS code of the carrier"
+		}
+	],
+	"carrierBooking": {
+		"carrierBookingNumber": "67000505114",
+		"carrierBookingStatus": "CARRIER_REJECTED",
+		"carrierBookingRejectionReason": {
+			"reasonCode": "02",
+			"rejectionReasonAdditionalText": "Rejected due to missing capacity"
+		}
+	}
+}

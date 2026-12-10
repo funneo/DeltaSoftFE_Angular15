@@ -1,0 +1,45 @@
+curl --request POST \
+  --url https://api-stage.maersk.com/lsc/transport-document/v1/updateTransportOrder \
+  --header 'Authorization: Bearer eyJ0eXAiOiJKV1QiLCJraWQiOiI4anlKRk93VFlWaFhYRDJIMS8wUEEwNGZLWUk9IiwiYWxnIjoiUlMyNTYifQ.eyJzdWIiOiJBOGFBZFJaZGVNenV6VjMwUEVKUWpqaDJ5QVVtY0xsdiIsImN0cyI6Ik9BVVRIMl9TVEFURUxFU1NfR1JBTlQiLCJhdWRpdFRyYWNraW5nSWQiOiI1ZmNhNWMxOC1lMmZlLTQ3ZGQtYjljNS0xZjAwYzM4OTg0MDctMTYxOTk1Iiwic3VibmFtZSI6IkE4YUFkUlpkZU16dXpWMzBQRUpRampoMnlBVW1jTGx2IiwiaXNzIjoiaHR0cHM6Ly9pYW0tc3RhZ2UubWFlcnNrLmNvbS9hY20vb2F1dGgyL21hdSIsInRva2VuTmFtZSI6ImFjY2Vzc190b2tlbiIsInRva2VuX3R5cGUiOiJCZWFyZXIiLCJhdXRoR3JhbnRJZCI6IjNnX3VQT2NVLW9zSi1KSEk3WDJKbGJwMU91WSIsImF1ZCI6IkE4YUFkUlpkZU16dXpWMzBQRUpRampoMnlBVW1jTGx2IiwibmJmIjoxNzc2MDcyNDA4LCJncmFudF90eXBlIjoiY2xpZW50X2NyZWRlbnRpYWxzIiwic2NvcGUiOlsiTGFuZHNpZGUtY2hhc2lzLnJlYWQiXSwiYXV0aF90aW1lIjoxNzc2MDcyNDA4LCJyZWFsbSI6Ii9tYXUiLCJleHAiOjE3NzYwNzk2MDgsImlhdCI6MTc3NjA3MjQwOCwiZXhwaXJlc19pbiI6NzIwMCwianRpIjoiOVZFd0ZzUjA3MWZNbWFBUmVKTkI5Z0doNmFrIn0.LnTw8KBzvslkBlukC8FF8P6XIlhyISle2oYOVtgf2tf6fJSi_8B87eATQGLms3FLG5ZYZ9Z8d_Ll73CZzxzGGeIaWjRr_bHOpAGUCFQJ8lTjrmlOmfXua2BXxPDokHkPdGCD2NuK_OtGtd5-SIgrF5RpxQJEcg6Usi9NoLX2IqRXhjSvs-nV0JtuTaRgaffL6SmcxdFM1-3J1tjVwU0-83D_-2d1l9I3uJB7APcndE6cCkrSuFrhANwk2oaLitwgbr97RUHYwu3huHU-0MBeKRA4x28TZ4ePYWSGWIG-vje3W4UatPvZYbl9flojpCP4sDrIT_-SAWERxdqFLHf123' \
+  --header 'Consumer-Key: A8aAdRZdeMzuzV30PEJQjjh2yAUmcvvv' \
+  --header 'content-type: multipart/form-data' \
+  --form 'data={
+  "uniqueIdentifier": "000d3abb-de6f-1fd0-a0fb-0ef6713838c8",
+  "createTimestamp": "2026-04-13T09:05:00Z",
+  "parties": [
+    {
+      "partyFunction": "CARRIER",
+      "partyCode": "SMDS code of the carrier"
+    }
+  ],
+  "carrierBooking": {
+    "carrierBookingNumber": "67000510000"
+  },
+  "transportOrder": {
+    "transportPlan": {
+      "carriage": {
+        "truck": {
+          "truckIdentifier": "TruckID",
+          "truckLicensePlate": "45FTY6"
+        },
+        "trailer": {
+          "trailerIdentifier": "GLTN417558",
+          "trailerLicensePlate": "GH45RT"
+        }
+      },
+      "party": [
+        {
+          "partyFunction": "DRIVER1",
+          "partyName": "Juan Lopez Perez",
+          "licenseNumber": "Driving License ID",
+          "telecommunicationNumbers": [
+            {
+              "telecommunicationNumber": "567890342557",
+              "telecommunicationNumberType": "Telephone"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}'

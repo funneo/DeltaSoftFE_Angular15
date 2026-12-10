@@ -3,3 +3,6 @@
 .angular/
 .git/
 .vscode/
+
+# Maersk API credentials (khong commit)
+docs/mearsk/maersk_cred.txt
