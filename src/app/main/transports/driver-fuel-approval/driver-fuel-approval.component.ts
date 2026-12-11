@@ -1,4 +1,4 @@
-import { FUEL_LEGACY_READONLY } from "@app/shared/constants/fuel-legacy.constants";
+import { isFuelLegacyReadOnly } from "@app/shared/constants/fuel-legacy.constants";
 import { ExportService } from "@app/shared/services/export-excel.service";
 import { HttpParams } from "@angular/common/http";
 import { Component, OnInit, ViewChild } from "@angular/core";
@@ -33,7 +33,7 @@ import { ModalFuelSummaryComponent } from "@app/shared/components/transports/mod
   styleUrls: ["./driver-fuel-approval.component.css"],
 })
 export class DriverFuelApprovalComponent implements OnInit {
-  fuelReadOnly = FUEL_LEGACY_READONLY;
+  get fuelReadOnly(): boolean { return isFuelLegacyReadOnly(); }
   pageIndex = 1;
   pageSize = 9999;
   totalRows = 0;

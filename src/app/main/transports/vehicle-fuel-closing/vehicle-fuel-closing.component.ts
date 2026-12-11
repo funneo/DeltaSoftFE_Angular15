@@ -1,4 +1,4 @@
-import { FUEL_LEGACY_READONLY } from "@app/shared/constants/fuel-legacy.constants";
+import { isFuelLegacyReadOnly } from "@app/shared/constants/fuel-legacy.constants";
 import { HttpParams } from '@angular/common/http';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import * as moment from 'moment';
@@ -19,7 +19,7 @@ import { MessageContstants } from '@app/shared/constants';
   styleUrls: ['./vehicle-fuel-closing.component.css']
 })
 export class VehicleFuelClosingComponent implements OnInit {
-  fuelReadOnly = FUEL_LEGACY_READONLY;
+  get fuelReadOnly(): boolean { return isFuelLegacyReadOnly(); }
   pageIndex = 1;
   pageSize = 50;
   totalRows = 0;

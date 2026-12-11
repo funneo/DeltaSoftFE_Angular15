@@ -1,4 +1,4 @@
-import { FUEL_LEGACY_READONLY } from "@app/shared/constants/fuel-legacy.constants";
+import { isFuelLegacyReadOnly } from "@app/shared/constants/fuel-legacy.constants";
 import { HttpParams } from '@angular/common/http';
 import {
   Component,
@@ -49,7 +49,7 @@ import { ModalAttachfileComponent } from '../../systems/modal-attachfile/modal-a
   styleUrls: ['./modal-driver-fuel-approval.component.css'],
 })
 export class ModalDriverFuelApprovalComponent implements OnInit {
-  fuelReadOnly = FUEL_LEGACY_READONLY;
+  get fuelReadOnly(): boolean { return isFuelLegacyReadOnly(); }
   public entity: DriverFuelApproval;
   public flagXem: boolean = false;
   public flagSave: boolean = false;

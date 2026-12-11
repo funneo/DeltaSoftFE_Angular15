@@ -1,4 +1,4 @@
-import { FUEL_LEGACY_READONLY } from "@app/shared/constants/fuel-legacy.constants";
+import { isFuelLegacyReadOnly } from "@app/shared/constants/fuel-legacy.constants";
 import { map } from 'rxjs/operators';
 import { Component, OnInit, Output, ViewChild,EventEmitter} from '@angular/core';
 import { PrintForm, Profile, ResponseValue } from '@app/shared/models';
@@ -38,7 +38,7 @@ import { ExportService } from '@app/shared/services/export-excel.service';
   styleUrls: ['./modal-fuel-summary.component.css']
 })
 export class ModalFuelSummaryComponent implements OnInit {
-  fuelReadOnly = FUEL_LEGACY_READONLY;
+  get fuelReadOnly(): boolean { return isFuelLegacyReadOnly(); }
   public entity: DriverFuelApproval;
   public flagXem: boolean = false;
   public flagSave: boolean = false;

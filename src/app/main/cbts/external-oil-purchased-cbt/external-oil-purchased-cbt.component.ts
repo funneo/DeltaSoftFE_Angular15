@@ -1,4 +1,4 @@
-import { FUEL_LEGACY_READONLY } from "@app/shared/constants/fuel-legacy.constants";
+import { isFuelLegacyReadOnly } from "@app/shared/constants/fuel-legacy.constants";
 import { ExportService } from '@app/shared/services/export-excel.service';
 import { HttpParams } from '@angular/common/http';
 import { Component, OnInit, ViewChild } from '@angular/core';
@@ -21,7 +21,7 @@ import { DatePipe } from '@angular/common';
   styleUrls: ['./external-oil-purchased-cbt.component.css']
 })
 export class ExternalOilPurchasedCbtComponent implements OnInit {
-  fuelReadOnly = FUEL_LEGACY_READONLY;
+  get fuelReadOnly(): boolean { return isFuelLegacyReadOnly(); }
   pageIndex = 1;
   pageSize = 20;
   totalRows = 0;

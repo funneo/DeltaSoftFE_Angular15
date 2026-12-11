@@ -1,4 +1,4 @@
-import { FUEL_LEGACY_READONLY } from "@app/shared/constants/fuel-legacy.constants";
+import { isFuelLegacyReadOnly } from "@app/shared/constants/fuel-legacy.constants";
 import { DatePipe } from "@angular/common";
 import {
   Component,
@@ -37,7 +37,7 @@ import { environment } from "@environments/environment";
   styleUrls: ["./modal-fuel-closing.component.css"],
 })
 export class ModalFuelClosingComponent implements OnInit {
-  fuelReadOnly = FUEL_LEGACY_READONLY;
+  get fuelReadOnly(): boolean { return isFuelLegacyReadOnly(); }
   public entity: FuelClosing;
   public flagXem: boolean = false;
   public flagSave: boolean = false;
