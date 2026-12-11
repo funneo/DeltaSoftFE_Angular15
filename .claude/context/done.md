@@ -1,5 +1,10 @@
 # Completed Features
 
+## Phiên 2026-12-12 — Golive dGas3: phiếu dầu cũ CHỈ XEM (chặn BE là chính, FE ẩn nút là phụ)
+- **NewAPI `ac531d7`** (build 0 lỗi, chưa publish): filter mới `Filters/FuelLegacyReadOnlyAttribute.cs` — qua mốc `AppSettings:Dgas3GoliveLocal` (giờ VN) trả `Code 400` "phiếu dầu cũ chỉ được xem"; kể cả Admin; thiếu khóa → không chặn. Gắn 20 action ghi: DriverFuelApproval Create/Update/Approved/Cancel/CancelExpired/Delete/UpdateIgasCode/UpdateRefuelingIgas, Igas/Create, ExternalOilPurchased Create/Update/UpdateState/Delete, FuelClosing Create/Update/Accept, DriverFuelClosing Create/Update/Approve/Delete. Xem/xuất/in giữ nguyên. **Giữ** `Igas/GetIgasInfor` (đồng bộ lít thực đổ phiếu trước golive).
+- **FE `f5fe100`** (tsc + ng build sạch): cờ `shared/constants/fuel-legacy.constants.ts` `FUEL_LEGACY_READONLY = true` (false = mở lại). Ẩn Thêm/Sửa/Xóa ở 8 list (Tạm ứng dầu + nút Tổng kết/Igas, Cấp dầu chung, Mua dầu ngoài, Chốt dầu cây dầu, Chốt dầu lái xe, Chốt dầu theo xe, 2 màn CBT); Lệnh CBT ẩn 2 nút Cấp dầu/Mua dầu ngoài trên dòng; 6 modal (gồm Tổng kết dầu) ẩn Lưu/Xuất phiếu/Hủy/Chốt/Cập nhật Igas/Duyệt/Tải lại/xóa dòng. Ô nhập trong modal vẫn gõ được (không lưu được).
+- Anh chốt: KHÔNG chặn ở SP — mốc golive chỉ ở 1 chỗ (appsettings), không có đường ghi nào vòng qua BE; chặn SP phải sửa ~20 SP cũ mỗi lần đổi mốc.
+
 ## Phiên 2026-12-11 (2) — Kiểm golive dầu + dGas3 lệnh trước golive chỉ complete + menu cấp 2 Maersk/Innvie + SQL HĐ mua dầu ngoài (F053)
 - **Kiểm golive dGas3 (đọc DB):** đủ SP; DEV 10/12 ok 698/lỗi 27, 11/12 ok 467/lỗi 11; 37 lỗi "driver or vehicle could not be resolved" của NV01218/01217 (biển `29C- 361.29` thừa dấu cách)/01219/01223/01227; 1.223 chuyến start chưa complete. **Prod Innvie 11/12 CHƯA có API v1.3** (openapi prod chỉ có transport-order-completions) — anh phải hỏi Innvie.
 - **NewAPI `662996b`** (chưa publish): bỏ tự start lại khi complete 404; chỉ tự gửi start cho lệnh nhận từ mốc `Dgas3GoliveLocal` (`Dgas3TransportOrderFlow.CanStart`); lệnh trước golive chỉ gửi complete, "Gửi lại" F047 cũng không gửi start. Thiếu khóa golive ⇒ hành vi cũ.

@@ -1,5 +1,9 @@
 # Pending / In-Progress Work
 
+## ▶ 2026-12-12 — Phiếu dầu cũ chỉ xem từ golive dGas3 — ✅ COMMIT NewAPI `ac531d7` + FE `f5fe100`, chờ publish; chi tiết done.md
+1. ⬜ Tắt API → publish BE (`ac531d7`, đi cùng `662996b`); `ng build` FE → deploy (đi cùng menu 3 cấp). Không SQL. FE ẩn nút ngay khi deploy; BE chặn từ mốc `Dgas3GoliveLocal` (thiếu khóa trên server = không chặn).
+2. ⬜ Test sau 13:00: tạo/sửa phiếu dầu (Tạm ứng, Cấp dầu chung, Tổng kết, Mua dầu ngoài, Chốt dầu) → báo "phiếu dầu cũ chỉ được xem"; Xem/In/Export vẫn chạy.
+
 ## ▶ 2026-12-11 — Menu "Kết nối đối tác" thêm cấp 2 Maersk/Innvie + dGas3 bỏ tự start lại — ✅ COMMIT NewAPI `662996b` + FE (menu 3 cấp), chờ chạy SQL + deploy
 1. ⬜ Chạy `NewAPI/migrations/Migration_Menu_PartnerConnect_InnvieMaersk_20261211.sql` (nhóm PARTNER_MAERSK ⊃ F052; PARTNER_INNVIE ⊃ F051, F047) — chạy CÙNG lúc deploy FE (FE cũ chỉ hiện 2 cấp ⇒ 3 màn tạm mất khỏi menu). Người dùng đăng nhập lại.
 2. ⬜ `ng build` FE (left.component hiện cấp 3).
