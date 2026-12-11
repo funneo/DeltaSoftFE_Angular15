@@ -146,16 +146,16 @@
           </div>
           <!-- /.box-body -->
           <div class="box-footer text-right">
-            <button *ngIf="hasPermissionApproved && (entity.status==1 ||entity.status==2)" type="button"
+            <button *ngIf="!fuelReadOnly && (hasPermissionApproved && (entity.status==1 ||entity.status==2))" type="button"
               (click)="changeStatus(entity.status==1?2:3)" class="btn btn-success btn-sm">
               <i class="fa fa-check"></i> Duyệt</button>
-            <button *ngIf="hasPermissionApproved  && (entity.status==1 ||entity.status==2)" type="button"
+            <button *ngIf="!fuelReadOnly && (hasPermissionApproved  && (entity.status==1 ||entity.status==2))" type="button"
               (click)="changeStatus(entity.status==1?-1:-2)" class="btn btn-warning btn-sm">
               <i class="fa fa-exclamation-triangle"></i> Từ chối</button>
-            <button *ngIf="!flagXem && entity.status<1" type="button" class="btn btn-duyet btn-sm"
+            <button *ngIf="!fuelReadOnly && (!flagXem && entity.status<1)" type="button" class="btn btn-duyet btn-sm"
               (click)="changeStatus(1)">
               <i class="fa fa-random"></i>Chuyển duyệt</button>
-            <button *ngIf="!flagXem" type="submit" class="btn btn-primary btn-sm"
+            <button *ngIf="!fuelReadOnly && (!flagXem)" type="submit" class="btn btn-primary btn-sm"
               [disabled]="!addEditForm.form.valid || flagSave || entity.quantity==0 || entity.unitPrice<=0">
               <i class="fa fa-edit"></i> Lưu</button>
             <button type="button" (click)="modalAddEdit.hide()" class="btn btn-danger btn-sm">

@@ -1,3 +1,4 @@
+import { FUEL_LEGACY_READONLY } from "@app/shared/constants/fuel-legacy.constants";
 import { DatePipe } from '@angular/common';
 import { HttpParams } from '@angular/common/http';
 import { Component, OnInit, Pipe, ViewChild } from '@angular/core';
@@ -18,6 +19,7 @@ import { Subscription } from 'rxjs';
   styleUrls: ['./common-fuel-approval.component.css']
 })
 export class CommonFuelApprovalComponent implements OnInit {
+  fuelReadOnly = FUEL_LEGACY_READONLY;
   pageIndex = 1;
   pageSize = 9999;
   totalRows = 0;

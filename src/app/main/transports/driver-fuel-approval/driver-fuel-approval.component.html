@@ -35,23 +35,23 @@
           </div>
         </div>
         <div class="col-md-5 text-right">
-          <button class="btn btn-duyet btn-sm" (click)="sum()" appPermission appFunction="DRIVERFUELAPPROVAL"
+          <button *ngIf="!fuelReadOnly" class="btn btn-duyet btn-sm" (click)="sum()" appPermission appFunction="DRIVERFUELAPPROVAL"
           appAction="CREATE">
           <i class="fa fa-list-alt"></i> Tổng kết
         </button>
-          <button class="btn btn-warning btn-sm" (click)="igas()">
+          <button *ngIf="!fuelReadOnly" class="btn btn-warning btn-sm" (click)="igas()">
           <i class="fa fa-cloud-download"></i> Igas
           </button>
 
-          <button class="btn btn-success btn-sm" (click)="add()" appPermission appFunction="DRIVERFUELAPPROVAL"
+          <button *ngIf="!fuelReadOnly" class="btn btn-success btn-sm" (click)="add()" appPermission appFunction="DRIVERFUELAPPROVAL"
             appAction="CREATE">
             <i class="fa fa-plus"></i> Thêm
           </button>
-          <button class="btn btn-primary btn-sm" (click)="edit(false)" [disabled]="!flagEdit" appPermission
+          <button *ngIf="!fuelReadOnly" class="btn btn-primary btn-sm" (click)="edit(false)" [disabled]="!flagEdit" appPermission
             appFunction="DRIVERFUELAPPROVAL" appAction="UPDATE">
             <i class="fa fa-edit"></i> Sửa
           </button>
-          <button class="btn btn-danger btn-sm" (click)="deleteConfirm()" [disabled]="!flagDelete" appPermission
+          <button *ngIf="!fuelReadOnly" class="btn btn-danger btn-sm" (click)="deleteConfirm()" [disabled]="!flagDelete" appPermission
             appFunction="DRIVERFUELAPPROVAL" appAction="DELETE">
             <i class="fa fa-trash"></i> Xóa
           </button>

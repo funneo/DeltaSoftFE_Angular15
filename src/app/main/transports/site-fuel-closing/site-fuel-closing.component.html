@@ -26,15 +26,15 @@
           </div>
         </div>
         <div class="col-md-4 text-right">
-          <button class="btn btn-success btn-sm" (click)="add()" appPermission appFunction="SITEFUELCLOSING"
+          <button *ngIf="!fuelReadOnly" class="btn btn-success btn-sm" (click)="add()" appPermission appFunction="SITEFUELCLOSING"
             appAction="CREATE">
             <i class="fa fa-plus"></i> Thêm
           </button>
-          <button class="btn btn-primary btn-sm" (click)="edit(false)" [disabled]="!flagEdit" appPermission
+          <button *ngIf="!fuelReadOnly" class="btn btn-primary btn-sm" (click)="edit(false)" [disabled]="!flagEdit" appPermission
           appFunction="SITEFUELCLOSING" appAction="UPDATE">
           <i class="fa fa-edit"></i> Sửa
         </button>
-        <button class="btn btn-danger btn-sm" (click)="deleteConfirm()" [disabled]="!flagDelete" appPermission
+        <button *ngIf="!fuelReadOnly" class="btn btn-danger btn-sm" (click)="deleteConfirm()" [disabled]="!flagDelete" appPermission
         appFunction="SITEFUELCLOSING" appAction="DELETE">
         <i class="fa fa-trash"></i> Xóa
       </button>

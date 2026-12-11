@@ -1,3 +1,4 @@
+import { FUEL_LEGACY_READONLY } from "@app/shared/constants/fuel-legacy.constants";
 import { ModalAttachfileComponent } from './../../systems/modal-attachfile/modal-attachfile.component';
 import { HttpParams } from '@angular/common/http';
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
@@ -22,6 +23,7 @@ import { Subscription } from 'rxjs';
   styleUrls: ['./modal-external-oil-purchased.component.css']
 })
 export class ModalExternalOilPurchasedComponent implements OnInit {
+  fuelReadOnly = FUEL_LEGACY_READONLY;
   public entity:ExternalOilPurchased;
   public flagXem: boolean = false;
   public flagSave: boolean = false;

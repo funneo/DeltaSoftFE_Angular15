@@ -181,13 +181,13 @@
             <div class="col-sm-8 text-right">
               <button type="button" class="btn btn-primary btn-sm" (click)="exportExcel()">
                 <i class="fa fa-file-excel-o"></i> Export Excel</button>
-              <button *ngIf="this.entity.status==1 && _approvedPermission" type="button" class="btn btn-success btn-sm"
+              <button *ngIf="!fuelReadOnly && (this.entity.status==1 && _approvedPermission)" type="button" class="btn btn-success btn-sm"
                 (click)="approved(true)">
                 <i class="fa fa-check"></i> Duyệt</button>
-              <button *ngIf="this.entity.status==1 && _approvedPermission" type="button"
+              <button *ngIf="!fuelReadOnly && (this.entity.status==1 && _approvedPermission)" type="button"
                 [disabled]="entity.note?.length<1" class="btn btn-warning btn-sm" (click)="approved(false)">
                 <i class="fa fa-check"></i> Từ chối</button>
-              <button *ngIf="!flagXem && this.entity.status<1" [disabled]="!addEditForm.form.valid || flagSave"
+              <button *ngIf="!fuelReadOnly && (!flagXem && this.entity.status<1)" [disabled]="!addEditForm.form.valid || flagSave"
                 type="submit" class="btn btn-primary btn-sm">
                 <i class="fa fa-check"></i> Lưu</button>
               <button type="button" (click)="modalAddEdit.hide()" class="btn btn-danger btn-sm">

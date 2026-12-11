@@ -1,3 +1,4 @@
+import { FUEL_LEGACY_READONLY } from "@app/shared/constants/fuel-legacy.constants";
 import { HttpParams } from '@angular/common/http';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ModalDriverFuelClosingComponent } from '@app/shared/components/transports/modal-driver-fuel-closing/modal-driver-fuel-closing.component';
@@ -16,6 +17,7 @@ import { Subscription } from 'rxjs';
   styleUrls: ['./driver-fuel-closing.component.css']
 })
 export class DriverFuelClosingComponent implements OnInit {
+  fuelReadOnly = FUEL_LEGACY_READONLY;
   pageIndex = 1;
   pageSize = 20;
   totalRows = 0;

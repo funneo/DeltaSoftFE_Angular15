@@ -25,11 +25,11 @@
             </div>
           </div>
           <div class="col-md-4 text-right">
-            <button class="btn btn-primary btn-sm" (click)="edit(false)" [disabled]="!flagEdit" appPermission
+            <button *ngIf="!fuelReadOnly" class="btn btn-primary btn-sm" (click)="edit(false)" [disabled]="!flagEdit" appPermission
               appFunction="DRIVERFUELAPPROVAL" appAction="UPDATE">
               <i class="fa fa-edit"></i> Sửa
             </button>
-            <button class="btn btn-danger btn-sm" (click)="deleteConfirm()" [disabled]="!flagDelete" appPermission
+            <button *ngIf="!fuelReadOnly" class="btn btn-danger btn-sm" (click)="deleteConfirm()" [disabled]="!flagDelete" appPermission
               appFunction="DRIVERFUELAPPROVAL" appAction="DELETE">
               <i class="fa fa-trash"></i> Xóa
             </button>

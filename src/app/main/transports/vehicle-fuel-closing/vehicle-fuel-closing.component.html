@@ -25,14 +25,14 @@
       </div>
 
       <div class="col-md-4 text-right">
-        <button class="btn btn-success btn-sm" (click)="add()">
+        <button *ngIf="!fuelReadOnly" class="btn btn-success btn-sm" (click)="add()">
           <i class="fa fa-plus"></i> Thêm
         </button>
-        <button class="btn btn-primary btn-sm" (click)="edit(false)" [disabled]="!flagEdit"
+        <button *ngIf="!fuelReadOnly" class="btn btn-primary btn-sm" (click)="edit(false)" [disabled]="!flagEdit"
           title="Chỉ người tạo sửa được phiếu còn nháp">
           <i class="fa fa-edit"></i> Sửa
         </button>
-        <button class="btn btn-danger btn-sm" (click)="deleteConfirm()" [disabled]="!flagDelete">
+        <button *ngIf="!fuelReadOnly" class="btn btn-danger btn-sm" (click)="deleteConfirm()" [disabled]="!flagDelete">
           <i class="fa fa-trash"></i> Xóa
         </button>
         <button class="btn btn-info btn-sm" (click)="edit(true)" [disabled]="!flagView">

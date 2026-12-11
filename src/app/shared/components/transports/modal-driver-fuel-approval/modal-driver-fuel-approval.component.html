@@ -159,26 +159,26 @@
           </div>
           <!-- /.box-body -->
           <div class="box-footer text-right">
-            <button *ngIf="!flagNew && entity.isLocal && entity.status==0" type="button" (click)="getIgasCode()"
+            <button *ngIf="!fuelReadOnly && (!flagNew && entity.isLocal && entity.status==0)" type="button" (click)="getIgasCode()"
               class="btn btn-success btn-sm">
               <i class="fa fa-check"></i> Xuất phiếu IGAS</button>
-            <button *ngIf="!flagNew && entity.status==0 && !entity.isLocal" type="button" class="btn btn-success btn-sm"
+            <button *ngIf="!fuelReadOnly && (!flagNew && entity.status==0 && !entity.isLocal)" type="button" class="btn btn-success btn-sm"
                 (click)="xuatPhieu()">
               <i class="fa fa-success"></i> Xuất phiếu</button>
-            <button *ngIf="entity.status==1 && entity.isLocal" type="button" class="btn btn-warning btn-sm"
+            <button *ngIf="!fuelReadOnly && (entity.status==1 && entity.isLocal)" type="button" class="btn btn-warning btn-sm"
               (click)="huyPhieu()">
             <i class="fa fa-success"></i> Hủy phiếu</button>
             <!-- <button *ngIf="entity.status>0 && !entity.isLocal" class="btn btn-primary btn-sm" type="button" (click)="inPhieu()">
               <i class="fa fa-info"></i> In phiếu</button> -->
               <button *ngIf="entity.status>0 && !entity.isLocal" class="btn btn-primary btn-sm" type="button" (click)="print(entity)">
                 <i class="fa fa-info"></i> In phiếu</button>
-            <button *ngIf="apprved_permission && !entity.approved && entity.status>0" type="button"
+            <button *ngIf="!fuelReadOnly && (apprved_permission && !entity.approved && entity.status>0)" type="button"
               class="btn btn-danger btn-sm" (click)="chotPhieu()">
               <i class="fa fa-ambulance"></i> Chốt dữ liệu</button>
-            <button *ngIf="entity.status==1 && !entity.approved" class="btn btn-success btn-sm" type="button"
+            <button *ngIf="!fuelReadOnly && (entity.status==1 && !entity.approved)" class="btn btn-success btn-sm" type="button"
               (click)="updateIgas()">
               <i class="fa fa-success"></i> Cập nhật Igas</button>
-            <button *ngIf="!flagXem && entity.status==0  || userLoged.isAdmin" type="submit" class="btn btn-primary btn-sm"
+            <button *ngIf="!fuelReadOnly && (!flagXem && entity.status==0  || userLoged.isAdmin)" type="submit" class="btn btn-primary btn-sm"
               [disabled]="!addEditForm.form.valid || flagSave">
               <i class="fa fa-edit"></i> Lưu</button>
             <button type="button" (click)="modalAddEdit.hide()" class="btn btn-danger btn-sm">

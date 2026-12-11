@@ -155,11 +155,11 @@
               (click)="showPayment(item)" appPermission appFunction="PAYMENT" appAction="CREATE">
               <i class="fa fa-copy" aria-hidden="true"></i> Thanh toán
             </button>
-            <button *ngIf="item.status<1" class="btn btn-danger btn-sm action-file" title="Cấp dầu cây dầu nhà"
+            <button *ngIf="item.status<1 && !fuelReadOnly" class="btn btn-danger btn-sm action-file" title="Cấp dầu cây dầu nhà"
               (click)="showDriverFuelApproval(item)" appPermission appFunction="DRIVERFUELAPPROVAL" appAction="CREATE">
               <i class="fa fa-money" aria-hidden="true"></i> Cấp dầu
             </button>
-            <button *ngIf="item.status<1" class="btn btn-warning btn-sm action-file" title="Mua dầu ngoài bằng tiền mặt"
+            <button *ngIf="item.status<1 && !fuelReadOnly" class="btn btn-warning btn-sm action-file" title="Mua dầu ngoài bằng tiền mặt"
               (click)="showExternalOilPurchased(item)" appPermission appFunction="EXTERNALOILPURCHASED"
               appAction="CREATE">
               <i class="fa fa-money" aria-hidden="true"></i> Mua dầu tiền mặt

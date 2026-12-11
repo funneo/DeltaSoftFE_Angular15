@@ -40,7 +40,7 @@
           </div>
           <!-- /.box-body -->
           <div class="box-footer text-right">
-            <button *ngIf="!flagXem" type="button" class="btn btn-primary btn-sm" (click)="saveChange()">
+            <button *ngIf="!fuelReadOnly && (!flagXem)" type="button" class="btn btn-primary btn-sm" (click)="saveChange()">
               <i class="fa fa-check"></i> Chốt</button>
             <button type="button" (click)="modalAddEdit.hide()" class="btn btn-danger btn-sm">
               <i class="fa fa-close"></i> Hủy</button>

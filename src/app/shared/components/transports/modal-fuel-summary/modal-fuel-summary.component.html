@@ -73,7 +73,7 @@
                 </ng-select>
               </div>
               <div class="col-sm-3" *ngIf="flagNew && !flagXem && entity.vihicleId">
-                <button type="button" class="btn btn-info btn-sm" (click)="reloadDetails()"
+                <button *ngIf="!fuelReadOnly" type="button" class="btn btn-info btn-sm" (click)="reloadDetails()"
                   title="Tải lại danh sách lệnh chưa tổng kết">
                   <i class="fa fa-refresh"></i> Tải lại danh sách
                 </button>
@@ -156,7 +156,7 @@
                     <tbody>
                       <tr *ngFor="let item of entity.detaileds; let i = index">
                         <td *ngIf="flagNew && !flagXem" style="text-align: center;">
-                          <button type="button" class="btn btn-danger btn-xs" (click)="removeDetail(i)"
+                          <button *ngIf="!fuelReadOnly" type="button" class="btn btn-danger btn-xs" (click)="removeDetail(i)"
                             title="Bỏ lệnh này khỏi phiếu tổng kết">
                             <i class="fa fa-times"></i>
                           </button>
@@ -187,16 +187,16 @@
             <button class="btn btn-success btn-sm" type="button" (click)="export()">
             <i class="fa fa-file-excel-o"></i> Export
           </button>
-            <button *ngIf="!flagNew && entity.isLocal && entity.status==0" type="button" (click)="getIgasCode()"
+            <button *ngIf="!fuelReadOnly && (!flagNew && entity.isLocal && entity.status==0)" type="button" (click)="getIgasCode()"
               class="btn btn-success btn-sm">
               <i class="fa fa-check"></i> Xuất phiếu IGAS</button>
-            <button *ngIf="!flagNew && entity.status==0 && !entity.isLocal" type="button" class="btn btn-success btn-sm"
+            <button *ngIf="!fuelReadOnly && (!flagNew && entity.status==0 && !entity.isLocal)" type="button" class="btn btn-success btn-sm"
                 (click)="xuatPhieu()">
               <i class="fa fa-success"></i> Xuất phiếu</button>
-            <button *ngIf="apprved_permission && !flagXem && entity.status==1 && !entity.quantityIgas && !isIgasExpired()" type="button" class="btn btn-warning btn-sm"
+            <button *ngIf="!fuelReadOnly && (apprved_permission && !flagXem && entity.status==1 && !entity.quantityIgas && !isIgasExpired())" type="button" class="btn btn-warning btn-sm"
               (click)="huyPhieu()" title="Hủy phiếu đã xuất (chưa đổ) — lệnh sẽ được nhả về danh sách tổng kết">
             <i class="fa fa-ban"></i> Hủy phiếu</button>
-            <button *ngIf="apprved_permission && !flagXem && entity.status==1 && !entity.quantityIgas && isIgasExpired()"
+            <button *ngIf="!fuelReadOnly && (apprved_permission && !flagXem && entity.status==1 && !entity.quantityIgas && isIgasExpired())"
               type="button" class="btn btn-warning btn-sm" (click)="huyPhieuQuaHan()"
               title="Phiếu đã xuất IGAS nhưng quá hạn (qua mốc Hạn đổ) không đổ được">
             <i class="fa fa-ban"></i> Hủy IGAS hết hạn</button>
@@ -204,13 +204,13 @@
               <i class="fa fa-info"></i> In phiếu</button> -->
               <button *ngIf="entity.status>0 && !entity.isLocal" class="btn btn-primary btn-sm" type="button" (click)="print(entity)">
                 <i class="fa fa-info"></i> In phiếu</button>
-            <button *ngIf="apprved_permission && !entity.approved && entity.status>0" type="button"
+            <button *ngIf="!fuelReadOnly && (apprved_permission && !entity.approved && entity.status>0)" type="button"
               class="btn btn-danger btn-sm" (click)="chotPhieu()">
               <i class="fa fa-ambulance"></i> Chốt dữ liệu</button>
-            <button *ngIf="entity.status==1 && !entity.approved" class="btn btn-success btn-sm" type="button"
+            <button *ngIf="!fuelReadOnly && (entity.status==1 && !entity.approved)" class="btn btn-success btn-sm" type="button"
               (click)="updateIgas()">
               <i class="fa fa-success"></i> Cập nhật Igas</button>
-            <button *ngIf="!flagXem && entity.status==0" type="submit" class="btn btn-primary btn-sm"
+            <button *ngIf="!fuelReadOnly && (!flagXem && entity.status==0)" type="submit" class="btn btn-primary btn-sm"
               [disabled]="!addEditForm.form.valid || flagSave">
               <i class="fa fa-edit"></i> Lưu</button>
             <button type="button" (click)="modalAddEdit.hide()" class="btn btn-danger btn-sm">

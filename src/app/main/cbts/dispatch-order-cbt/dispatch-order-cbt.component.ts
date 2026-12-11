@@ -1,3 +1,4 @@
+import { FUEL_LEGACY_READONLY } from "@app/shared/constants/fuel-legacy.constants";
 import { ApiItem } from "./../../../shared/models/transports/igas/api-item.model";
 import { ModalPaymentCbtComponent } from "./../../../shared/components/cbt/modal-payment-cbt/modal-payment-cbt.component";
 import { DatePipe } from "@angular/common";
@@ -31,6 +32,7 @@ import { Subscription } from "rxjs";
   styleUrls: ["./dispatch-order-cbt.component.css"],
 })
 export class DispatchOrderCbtComponent implements OnInit {
+  fuelReadOnly = FUEL_LEGACY_READONLY;
   pageIndex = 1;
   pageSize = 9999;
   totalRows = 0;
