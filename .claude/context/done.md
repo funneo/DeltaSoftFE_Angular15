@@ -1,5 +1,11 @@
 # Completed Features
 
+## Phiên 2026-12-11 — Maersk: thư trả lời của Vinay + anh chốt toàn bộ thiết kế concept — CHƯA SQL/CODE
+- Vinay (Maersk) trả lời email 10/12: đóng băng Giáng sinh, chưa duyệt key/chưa có booking thử, họp tuần 1–2 tháng 1/2027. FRO (bắt đầu 67/61) là số khớp order ⇒ đối chiếu spec + payload mẫu: FRO = `carrierBookingNumber`. GPS từ gate-out depot tới gate-in cảng; biển số vẫn ≥2 giờ trước, đổi xe gửi lại updateTransportOrder; twinning gửi GPS riêng từng FRO. Thử token lại: vẫn 401.
+- Anh chốt: lệnh FCL v2 ≤2 FRO; GPS bắt đầu từ Nhận lệnh hoặc StartedDate (mốc nào trước), dừng ở FinishedDate/Hoàn thành/trần 24 giờ; gửi biển số ngay khi FRO gắn lệnh + có xe; FRO nhập tay + upload Excel; menu cấp 1 mới "Kết nối đối tác" (đợt đầu F052 Quản lý FRO Maersk, F047/F050 giữ nguyên chỗ); gỡ FRO: chuyển lệnh ⇒ gửi lại biển số, không chạy nữa ⇒ nút "Từ chối FRO" (CARRIER_REJECTED + reasonCode), GPS gửi nhầm ⇒ reportEvent DELETE (để sau).
+- Spec: `carrierBookingStatus` chỉ có CARRIER_ACCEPTED/CARRIER_REJECTED/RAIL_CARRIER_UPDATE/EQUIPMENT_ASSIGNED, không có "hủy gán". Nguồn GPS: `EupfinController.GetRealtimeByCars`. Mã chức năng trống tiếp: F052.
+- Memory Maersk viết lại gọn theo trạng thái hiện tại + thêm quy tắc: anh nhắc Maersk ⇒ đọc lại toàn bộ.
+
 ## Phiên 2026-12-10 (2) — Maersk: đăng ký portal + đủ tài liệu Update API + thử token — CHƯA CODE
 - Maersk nhờ đăng ký Developer Portal (chỉ 2 API Ack + Update, KHÔNG webhook — vẫn khớp hướng Excel FRO). Thương tạo integration "Delta MSK API" 7/12: key Active, 2 API Pending.
 - Từ trang portal anh lưu (`docs/mearsk/`) tải được file công khai vào `docs/mearsk/spec/`: `update_spec.yaml` (OpenAPI v2.0.0), `auth_guide.pdf`, `sample_payloads/`.
