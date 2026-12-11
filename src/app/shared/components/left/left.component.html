@@ -18,9 +18,21 @@
           </span>
         </a>
         <ul class="treeview-menu" *ngIf="item.children.length > 0">
-          <li *ngFor="let subItem of item.children"><a routerLink="{{subItem.url}}" routerLinkActive="active"><i
+          <li *ngFor="let subItem of item.children" [class]="subItem.children?.length>0?'treeview': ''">
+            <a *ngIf="!(subItem.children?.length > 0)" routerLink="{{subItem.url}}" routerLinkActive="active"><i
                 class="fa {{subItem.cssClass}}"
-                [style.color]="subItem.color? subItem.color: '#444'"></i><span>{{subItem.name}}</span> </a></li>
+                [style.color]="subItem.color? subItem.color: '#444'"></i><span>{{subItem.name}}</span> </a>
+            <!-- Cấp 3 (11/12/2026): nhóm cấp 2 không có Url, vd Kết nối đối tác > Innvie > ... -->
+            <a href="#" *ngIf="subItem.children?.length > 0"><i class="fa {{subItem.cssClass}}"
+                [style.color]="subItem.color? subItem.color: '#444'"></i><span>{{subItem.name}}</span>
+              <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span>
+            </a>
+            <ul class="treeview-menu menu-level-3" *ngIf="subItem.children?.length > 0">
+              <li *ngFor="let leaf of subItem.children"><a routerLink="{{leaf.url}}" routerLinkActive="active"><i
+                    class="fa {{leaf.cssClass}}" [style.color]="leaf.color? leaf.color: '#444'"></i><span>{{leaf.name}}</span>
+                </a></li>
+            </ul>
+          </li>
         </ul>
         <a *ngIf="!(item.children.length > 0)" routerLink="{{item.url}}" routerLinkActive="active"><i
             class="fa {{item.cssClass}}" [style.color]="item.color? item.color: '#444'"></i> <span>

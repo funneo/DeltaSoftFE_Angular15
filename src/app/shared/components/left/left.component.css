@@ -41,3 +41,7 @@
     width: 220px;
     left: 50px;
 }
+/* Cấp 3 (11/12/2026) — thụt sâu hơn cấp 2 */
+.sidebar-menu .treeview-menu.menu-level-3>li>a{
+    padding-left: 50px;
+}
