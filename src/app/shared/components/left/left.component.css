@@ -44,4 +44,25 @@
 /* Cấp 3 (11/12/2026) — thụt sâu hơn cấp 2 */
 .sidebar-menu .treeview-menu.menu-level-3>li>a{
     padding-left: 50px;
+    padding-right: 10px;
+    /* Tên dài: xuống dòng thay vì bị cắt (sidebar-menu gốc nowrap + overflow hidden); dòng 2 thẳng hàng chữ, không lùi dưới icon */
+    display: flex;
+    align-items: flex-start;
+    white-space: normal;
+    line-height: 1.35;
+}
+.sidebar-menu .treeview-menu.menu-level-3>li>a>i{
+    flex: 0 0 20px;
+    margin-top: 2px;
+}
+/* Nhóm cấp 2 đang mở (li.active) KHÔNG tô xanh cả khối — chỉ mục cấp 3 được chọn/hover mới xanh */
+.sidebar-menu .treeview-menu>li.treeview.active{
+    background: transparent;
+}
+.sidebar-menu .treeview-menu>li.treeview.active>a{
+    color: #000;
+    font-weight: 600;
+}
+.sidebar-menu .treeview-menu.menu-level-3{
+    background: #f4f4f5;
 }
