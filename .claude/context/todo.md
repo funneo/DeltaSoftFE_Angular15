@@ -1,5 +1,11 @@
 # Pending / In-Progress Work
 
+## ▶ 2026-12-11 — Menu "Kết nối đối tác" thêm cấp 2 Maersk/Innvie + dGas3 bỏ tự start lại — ✅ COMMIT NewAPI `662996b` + FE (menu 3 cấp), chờ chạy SQL + deploy
+1. ⬜ Chạy `NewAPI/migrations/Migration_Menu_PartnerConnect_InnvieMaersk_20261211.sql` (nhóm PARTNER_MAERSK ⊃ F052; PARTNER_INNVIE ⊃ F051, F047) — chạy CÙNG lúc deploy FE (FE cũ chỉ hiện 2 cấp ⇒ 3 màn tạm mất khỏi menu). Người dùng đăng nhập lại.
+2. ⬜ `ng build` FE (left.component hiện cấp 3).
+3. ⬜ Publish BE NewAPI `662996b` (dGas3: lệnh nhận trước golive chỉ gửi complete, bỏ tự start lại khi 404) — tối 11/12, trước golive 13:00 12/12.
+4. 🟡 Innvie: HĐ mua dầu ngoài → phiếu chi (F053). Anh chốt: bảng riêng; SettlementType 1 lái xe trả tiền túi → chi NV, 2 chuyển khoản → chi NCC; 1 HĐ = 1 phiếu (chưa gom). Đã soạn `NewAPI/migrations/Migration_FuelCashInvoice_Innvie_20261211.sql` (Tbl_FuelCashInvoice + 4 SP + ALTER SP_Accounts_Create thêm @FuelCashInvoiceId/loại 9 + F053) — ⬜ anh duyệt + chạy (SAU file menu, TRƯỚC BE) → BE `Api/Garages/FuelCashInvoiceUpsert|Cancel` + màn F053 + tài liệu API gửi Innvie.
+
 ## ▶ 2026-12-09 — BE chỉ gọi SP + dGas3 complete mã trong body — ✅ COMMIT NewAPI `701c29b` `127125f` `0d9b102` + FE `d73a2d8`; chi tiết done.md
 1. ✅ (10/12 anh xác nhận đã chạy + publish BE/FE) Chạy **bản mới nhất** `Migration_BE_InlineSqlToSP_20261209.sql` (15 SP, có IsClosed) + `Migration_FuelDgas3_GetForResend_20261209.sql` (login delta.erp) **TRƯỚC** → tắt API → publish BE (gồm cả bản 08/12) + `ng build` FE. **Làm vào buổi TỐI trước 12/12** (ban ngày không được tắt hệ thống).
 2. ⬜ Cùng lúc deploy tối đó, server `appsettings.json` thêm 3 khóa: `"Dgas3GoliveLocal": "2026-12-12 13:00"`, `"Dgas3ProdBaseUrl": "https://api-delta.innvie.vn"`, `"Dgas3ProdApiKey": "<key prod>"`. Giữ nguyên `Dgas3BaseUrl`/`Dgas3ApiKey` = DEV. **Đúng 13:00 12/12 BE tự chuyển sang PROD, không sửa config, không restart.** Kiểm tra ở F047: dòng "Đang gửi: PROD".
